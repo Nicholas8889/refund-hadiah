@@ -3,277 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Secret Santa Gift Care • Merry Christmas</title>
-  <meta name="description" content="Ada kendala dengan kado Secret Santa? Masukkan kode 4 digit dan klaim refund Rp 50.000 ke e-wallet kamu." />
+  <title>🎄 MERRY CHRISTMAS! Secret Santa Gift Care 🎁</title>
+  <meta name="description" content="Ho ho ho! Ada kendala dengan kado Secret Santa? Masukkan kode 4 digit dan klaim refund Rp 50.000 ke e-wallet kamu." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=JetBrains+Mono:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="is-user">
-  <div class="cozy-shell" data-pin-gate data-role="user">
-    <!-- Top Cozy Nav -->
-    <header class="cozy-nav">
-      <a href="./index.html" class="cozy-brand">
-        <span class="cozy-brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
-            <path d="M12 8v13"></path>
-            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
-            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
-          </svg>
-        </span>
-        <span class="cozy-brand-text">Secret Santa Care</span>
+<body class="is-user is-heavy-xmas">
+  <!-- Heavy Snowfall + Floating Holiday Icons Layer -->
+  <div class="xmas-snow-layer" aria-hidden="true">
+    <span>❄️</span><span>❅</span><span>🎄</span><span>✨</span><span>❄️</span><span>🎁</span>
+    <span>❆</span><span>⭐</span><span>❄️</span><span>🔔</span><span>❅</span><span>❄️</span>
+    <span>✨</span><span>❄️</span><span>🎄</span><span>❆</span><span>⭐</span><span>❄️</span>
+  </div>
+
+  <!-- Top Twinkling Christmas Lights Bar -->
+  <div class="xmas-top-lights" aria-hidden="true">
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+    <span class="bulb bulb--green"></span>
+    <span class="bulb bulb--gold"></span>
+    <span class="bulb bulb--red"></span>
+  </div>
+
+  <!-- Hanging Bauble Ornaments Left & Right -->
+  <div class="xmas-hanging xmas-hanging--left" aria-hidden="true">
+    <div class="ornament ornament--red">
+      <div class="ornament-string"></div>
+      <div class="ornament-cap"></div>
+      <div class="ornament-ball">🎅</div>
+    </div>
+    <div class="ornament ornament--green ornament--short">
+      <div class="ornament-string"></div>
+      <div class="ornament-cap"></div>
+      <div class="ornament-ball">🎄</div>
+    </div>
+  </div>
+  <div class="xmas-hanging xmas-hanging--right" aria-hidden="true">
+    <div class="ornament ornament--green ornament--short">
+      <div class="ornament-string"></div>
+      <div class="ornament-cap"></div>
+      <div class="ornament-ball">🎁</div>
+    </div>
+    <div class="ornament ornament--red">
+      <div class="ornament-string"></div>
+      <div class="ornament-cap"></div>
+      <div class="ornament-ball">🔔</div>
+    </div>
+  </div>
+
+  <!-- Festive Scrolling Ribbon -->
+  <div class="xmas-marquee" aria-hidden="true">
+    <div class="xmas-marquee-track">
+      <span>🎄 MERRY CHRISTMAS 2026! 🎅 HO HO HO! 🎁 SECRET SANTA GIFT CARE ❄️ REFUND RP 50.000 KE E-WALLET 🔔 HAPPY HOLIDAYS! ⭐</span>
+      <span>🎄 MERRY CHRISTMAS 2026! 🎅 HO HO HO! 🎁 SECRET SANTA GIFT CARE ❄️ REFUND RP 50.000 KE E-WALLET 🔔 HAPPY HOLIDAYS! ⭐</span>
+    </div>
+  </div>
+
+  <div class="cozy-shell xmas-shell" data-pin-gate data-role="user">
+    <!-- Festive Nav -->
+    <header class="cozy-nav xmas-nav">
+      <a href="./index.html" class="cozy-brand xmas-brand">
+        <span class="xmas-brand-badge" aria-hidden="true">🎅</span>
+        <span>Secret Santa Care 🎄</span>
       </a>
 
       <div class="cozy-nav-actions">
-        <button type="button" class="cozy-pill-btn cozy-pill-btn--ghost" id="header-lock-btn" data-logout-btn hidden>
-          Kunci Lagi
+        <button type="button" class="xmas-nav-btn" id="header-lock-btn" data-logout-btn hidden>
+          🔒 Kunci Lagi
         </button>
-        <a href="./admin.html" class="cozy-pill-btn" id="nav-to-admin">
-          Admin
+        <a href="./admin.html" class="xmas-nav-btn" id="nav-to-admin">
+          ⚙️ Admin
         </a>
       </div>
     </header>
 
-    <!-- Main Warm Cozy Centerpiece -->
-    <main class="cozy-main">
-      <!-- Warm Fairy Lights / Pine Accent Illustration -->
-      <div class="cozy-hero-intro">
-        <div class="cozy-badge-row">
-          <span class="cozy-holiday-badge" data-editorial-kicker>Merry Christmas • Edisi Santai</span>
+    <!-- Main Heavy Christmas Centerpiece -->
+    <main class="cozy-main xmas-main">
+      <!-- Festive Hero Banner -->
+      <div class="xmas-hero-box">
+        <div class="xmas-hero-garland" aria-hidden="true">
+          <span>🎄</span><span>✨</span><span>🎁</span><span>🦌</span><span>⛄</span><span>🔔</span><span>✨</span><span>🎄</span>
         </div>
 
-        <h1 class="cozy-title" id="user-editorial-title" data-editorial-title>
+        <div class="cozy-badge-row">
+          <span class="xmas-ribbon-badge" data-editorial-kicker>🎅 Merry Christmas • Ho Ho Ho! 🎄</span>
+        </div>
+
+        <h1 class="xmas-title" id="user-editorial-title" data-editorial-title>
           Ada kendala sama kado <em>Secret Santa</em>-mu?
         </h1>
 
-        <p class="cozy-lead" data-editorial-lead>
+        <p class="xmas-lead" data-editorial-lead>
           Santai aja! Masukin kode 4 angka yang ada di kartu kado, terus ceritain kendalanya. Nanti Secret Santa bakal kirim balasan <strong>Rp 50.000</strong> langsung ke e-wallet kamu.
         </p>
 
         <div class="cozy-meta-pills">
-          <span class="cozy-meta-chip" data-meta-value-1>
+          <span class="xmas-chip xmas-chip--red" data-meta-value-1>
             <span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>
-            Akses 4 Digit PIN
+            🔑 Akses 4 Digit PIN
           </span>
-          <span class="cozy-meta-chip" data-meta-value-2>
+          <span class="xmas-chip xmas-chip--green" data-meta-value-2>
             <span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>
-            Refund Rp 50.000 via E-Wallet
+            💸 Refund Rp 50.000 via E-Wallet
           </span>
         </div>
       </div>
 
-      <!-- Cozy Rounded Card -->
-      <section class="cozy-card" aria-label="Area Verifikasi & Form Refund">
-        <!-- Decorative Festive String Lights Header -->
-        <div class="cozy-card-garland" aria-hidden="true">
-          <svg viewBox="0 0 420 26" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0 6 Q 70 22, 140 8 T 280 10 T 420 6" stroke="#C8B9A6" stroke-width="1.5" fill="none" />
-            <circle cx="48" cy="13" r="4" fill="#C23B2B" />
-            <circle cx="112" cy="11" r="4" fill="#245C42" />
-            <circle cx="176" cy="9" r="4" fill="#D99B26" />
-            <circle cx="240" cy="12" r="4" fill="#C23B2B" />
-            <circle cx="304" cy="9" r="4" fill="#245C42" />
-            <circle cx="368" cy="10" r="4" fill="#D99B26" />
-          </svg>
-        </div>
+      <!-- Candy-Cane Framed PURE WHITE Form Card -->
+      <div class="xmas-candy-frame">
+        <!-- Playful Santa Hat + Holly Decorations on Card Corners -->
+        <div class="xmas-corner-deco xmas-corner-deco--tl" aria-hidden="true">🎄🎀</div>
+        <div class="xmas-corner-deco xmas-corner-deco--tr" aria-hidden="true">🎅✨</div>
+        <div class="xmas-corner-deco xmas-corner-deco--bl" aria-hidden="true">🎁❄️</div>
+        <div class="xmas-corner-deco xmas-corner-deco--br" aria-hidden="true">⛄🔔</div>
 
-        <!-- STEP 1: PIN ENTRY -->
-        <div class="cozy-card-body" data-entry-panel>
-          <div class="cozy-step-head">
-            <h2 class="cozy-card-title">Masuk dulu pakai kode kado</h2>
-            <span class="cozy-step-pill">Step 1 dari 2</span>
+        <section class="xmas-white-card" aria-label="Area Verifikasi & Form Refund">
+          <!-- Blinking Garland inside top of White Card -->
+          <div class="xmas-inner-lights" aria-hidden="true">
+            <span class="mini-bulb mini-bulb--r"></span>
+            <span class="mini-bulb mini-bulb--g"></span>
+            <span class="mini-bulb mini-bulb--y"></span>
+            <span class="mini-bulb mini-bulb--r"></span>
+            <span class="mini-bulb mini-bulb--g"></span>
+            <span class="mini-bulb mini-bulb--y"></span>
+            <span class="mini-bulb mini-bulb--r"></span>
+            <span class="mini-bulb mini-bulb--g"></span>
+            <span class="mini-bulb mini-bulb--y"></span>
+            <span class="mini-bulb mini-bulb--r"></span>
           </div>
 
-          <form data-pin-form novalidate>
-            <fieldset class="pin-fieldset">
-              <div class="cozy-pin-legend">
-                <span>Kode 4 Angka</span>
-                <button
-                  type="button"
-                  class="cozy-toggle-btn"
-                  id="user-toggle-pin"
-                  data-toggle-visibility
-                  aria-pressed="false"
-                >
-                  Tampilkan kode
-                </button>
-              </div>
+          <!-- STEP 1: PIN ENTRY -->
+          <div class="cozy-card-body xmas-card-body" data-entry-panel>
+            <div class="cozy-step-head">
+              <h2 class="xmas-card-title">🎁 Masuk Dulu Pakai Kode Kado</h2>
+              <span class="xmas-step-badge xmas-step-badge--red">Step 1 / 2</span>
+            </div>
 
-              <div class="cozy-pin-grid" data-pin-grid>
-                <input class="pin-box cozy-pin-box" id="user-pin-1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit pertama" required />
-                <input class="pin-box cozy-pin-box" id="user-pin-2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit kedua" required />
-                <input class="pin-box cozy-pin-box" id="user-pin-3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit ketiga" required />
-                <input class="pin-box cozy-pin-box" id="user-pin-4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit keempat" required />
-              </div>
-            </fieldset>
+            <form data-pin-form novalidate>
+              <fieldset class="pin-fieldset">
+                <div class="cozy-pin-legend">
+                  <span>🔑 Kode 4 Angka Natal</span>
+                  <button
+                    type="button"
+                    class="xmas-toggle-btn"
+                    id="user-toggle-pin"
+                    data-toggle-visibility
+                    aria-pressed="false"
+                  >
+                    Tampilkan kode
+                  </button>
+                </div>
 
-            <p class="cozy-feedback" data-feedback role="status" aria-live="polite">
-              Ketik 4 angka dari kartu hadiahmu buat lanjut ya.
-            </p>
+                <div class="cozy-pin-grid xmas-pin-grid" data-pin-grid>
+                  <input class="pin-box xmas-pin-box" id="user-pin-1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit pertama" required />
+                  <input class="pin-box xmas-pin-box" id="user-pin-2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit kedua" required />
+                  <input class="pin-box xmas-pin-box" id="user-pin-3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit ketiga" required />
+                  <input class="pin-box xmas-pin-box" id="user-pin-4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit keempat" required />
+                </div>
+              </fieldset>
 
-            <button type="submit" class="cozy-btn cozy-btn--primary" id="user-submit-btn" data-submit-btn disabled>
-              Lanjut ke Form Refund
-            </button>
-          </form>
-
-          <div class="cozy-demo-strip">
-            <span>Kode kartu demo:</span>
-            <code class="cozy-demo-code">2026</code>
-          </div>
-        </div>
-
-        <!-- STEP 2: USER REFUND FORM -->
-        <div class="cozy-card-body" data-form-panel hidden>
-          <div class="cozy-step-head">
-            <h2 class="cozy-card-title">Ceritain kendala kadonya</h2>
-            <span class="cozy-step-pill cozy-step-pill--green">Siap Diisi</span>
-          </div>
-
-          <div class="cozy-santa-banner" role="note">
-            <span class="cozy-santa-icon" aria-hidden="true">🎄</span>
-            <div>
-              <p class="cozy-santa-title">Info Secret Santa • Balasan Rp 50.000</p>
-              <p class="cozy-santa-desc">
-                Tenang aja, kalau hadiahnya bermasalah, Secret Santa bakal ganti lewat transfer <strong>Rp 50.000</strong> ke e-wallet yang kamu isi di bawah ini.
+              <p class="xmas-feedback" data-feedback role="status" aria-live="polite">
+                🎄 Ketik 4 angka dari kartu hadiahmu buat lanjut ya!
               </p>
+
+              <button type="submit" class="xmas-btn xmas-btn--red" id="user-submit-btn" data-submit-btn disabled>
+                🎅 Buka Form Refund Natal 🎄
+              </button>
+            </form>
+
+            <div class="xmas-demo-strip">
+              <span>🎁 Kode kartu demo:</span>
+              <code class="xmas-demo-code">2026</code>
             </div>
           </div>
 
-          <form class="cozy-form-stack" id="refund-form" data-refund-form novalidate>
-            <div class="cozy-field">
-              <label class="cozy-label" for="refund-nama">Nama Kamu</label>
-              <input
-                class="cozy-input"
-                id="refund-nama"
-                name="nama"
-                type="text"
-                placeholder="Misal: Nadia Pratama"
-                autocomplete="name"
-                required
-              />
-              <p class="cozy-error" id="err-nama" hidden></p>
+          <!-- STEP 2: USER REFUND FORM (WHITE BASE) -->
+          <div class="cozy-card-body xmas-card-body" data-form-panel hidden>
+            <div class="cozy-step-head">
+              <h2 class="xmas-card-title">🎄 Ceritain Kendala Kadonya</h2>
+              <span class="xmas-step-badge xmas-step-badge--green">Siap Diisi ✨</span>
             </div>
 
-            <div class="cozy-row-2">
+            <div class="xmas-santa-banner" role="note">
+              <span class="cozy-santa-icon" aria-hidden="true">🎅🎁</span>
+              <div>
+                <p class="xmas-santa-title">Ho Ho Ho! Info Secret Santa • Balasan Rp 50.000</p>
+                <p class="xmas-santa-desc">
+                  Kalau hadiahnya bermasalah, Secret Santa bakal balas lewat transfer saldo <strong>Rp 50.000</strong> langsung ke e-wallet yang kamu isi di form ini! 💸🎄
+                </p>
+              </div>
+            </div>
+
+            <form class="cozy-form-stack" id="refund-form" data-refund-form novalidate>
               <div class="cozy-field">
-                <label class="cozy-label" for="refund-phone">Nomor HP (E-Wallet)</label>
+                <label class="xmas-label" for="refund-nama">🧑 Nama Kamu</label>
                 <input
-                  class="cozy-input"
-                  id="refund-phone"
-                  name="phone"
-                  type="tel"
-                  inputmode="tel"
-                  placeholder="0812xxxxxxxx"
-                  autocomplete="tel"
+                  class="xmas-input"
+                  id="refund-nama"
+                  name="nama"
+                  type="text"
+                  placeholder="Misal: Nadia Pratama"
+                  autocomplete="name"
                   required
                 />
-                <p class="cozy-error" id="err-phone" hidden></p>
+                <p class="cozy-error" id="err-nama" hidden></p>
+              </div>
+
+              <div class="cozy-row-2">
+                <div class="cozy-field">
+                  <label class="xmas-label" for="refund-phone">📱 Nomor HP (E-Wallet)</label>
+                  <input
+                    class="xmas-input"
+                    id="refund-phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    placeholder="0812xxxxxxxx"
+                    autocomplete="tel"
+                    required
+                  />
+                  <p class="cozy-error" id="err-phone" hidden></p>
+                </div>
+
+                <div class="cozy-field">
+                  <label class="xmas-label" for="refund-ewallet">💳 Pilih E-Wallet</label>
+                  <select class="xmas-select" id="refund-ewallet" name="ewallet" required>
+                    <option value="" selected disabled>Pilih e-wallet</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="OVO">OVO</option>
+                    <option value="DANA">DANA</option>
+                    <option value="ShopeePay">ShopeePay</option>
+                    <option value="LinkAja">LinkAja</option>
+                  </select>
+                  <p class="cozy-error" id="err-ewallet" hidden></p>
+                </div>
               </div>
 
               <div class="cozy-field">
-                <label class="cozy-label" for="refund-ewallet">Pilih E-Wallet</label>
-                <select class="cozy-select" id="refund-ewallet" name="ewallet" required>
-                  <option value="" selected disabled>Pilih e-wallet</option>
-                  <option value="GoPay">GoPay</option>
-                  <option value="OVO">OVO</option>
-                  <option value="DANA">DANA</option>
-                  <option value="ShopeePay">ShopeePay</option>
-                  <option value="LinkAja">LinkAja</option>
+                <label class="xmas-label" for="refund-barang">🎁 Barang Hadiah yang Mana?</label>
+                <select class="xmas-select" id="refund-barang" name="barang" required>
+                  <option value="" selected disabled>Pilih barang dari daftar</option>
+                  <option value="Barang A">Barang A</option>
+                  <option value="Barang B">Barang B</option>
+                  <option value="Barang C">Barang C</option>
+                  <option value="Barang D">Barang D</option>
                 </select>
-                <p class="cozy-error" id="err-ewallet" hidden></p>
+                <p class="xmas-hint">❄️ Pilih barang yang ada di dalam paket hadiah Natalmu.</p>
+                <p class="cozy-error" id="err-barang" hidden></p>
               </div>
-            </div>
 
-            <div class="cozy-field">
-              <label class="cozy-label" for="refund-barang">Barang Hadiah yang Mana?</label>
-              <select class="cozy-select" id="refund-barang" name="barang" required>
-                <option value="" selected disabled>Pilih barang dari daftar</option>
-                <option value="Barang A">Barang A</option>
-                <option value="Barang B">Barang B</option>
-                <option value="Barang C">Barang C</option>
-                <option value="Barang D">Barang D</option>
-              </select>
-              <p class="cozy-hint">Pilih aja barang yang kamu terima di paketnya.</p>
-              <p class="cozy-error" id="err-barang" hidden></p>
-            </div>
+              <div class="cozy-field">
+                <label class="xmas-label" for="refund-masalah">📝 Kenapa / Masalahnya Apa?</label>
+                <textarea
+                  class="xmas-textarea"
+                  id="refund-masalah"
+                  name="masalah"
+                  placeholder="Ceritain aja kondisi barangnya, misal pecah, penyok, atau salah..."
+                  required
+                ></textarea>
+                <p class="cozy-error" id="err-masalah" hidden></p>
+              </div>
 
-            <div class="cozy-field">
-              <label class="cozy-label" for="refund-masalah">Kenapa / Masalahnya Apa?</label>
-              <textarea
-                class="cozy-textarea"
-                id="refund-masalah"
-                name="masalah"
-                placeholder="Ceritain santai aja kondisi barangnya, misal retak pas dibuka atau salah varian..."
-                required
-              ></textarea>
-              <p class="cozy-error" id="err-masalah" hidden></p>
-            </div>
-
-            <button type="submit" class="cozy-btn cozy-btn--primary" id="refund-submit-btn">
-              Kirim ke Secret Santa
-            </button>
-          </form>
-        </div>
-
-        <!-- STEP 3: SUBMISSION RECEIPT -->
-        <div class="cozy-card-body" data-receipt-panel hidden>
-          <div class="cozy-success-banner">
-            <span class="cozy-success-icon" aria-hidden="true">✨</span>
-            <div>
-              <h2>Yay, laporanmu udah masuk!</h2>
-              <p>Makasih udah kabarin ya. Secret Santa bakal cek dan kirim transfer <strong>Rp 50.000</strong> ke e-wallet kamu.</p>
-            </div>
+              <button type="submit" class="xmas-btn xmas-btn--green" id="refund-submit-btn">
+                🎁 Kirim ke Secret Santa 🎄
+              </button>
+            </form>
           </div>
 
-          <div class="cozy-receipt" aria-label="Ringkasan pengajuan refund">
-            <div class="cozy-receipt-top">
-              <span class="cozy-receipt-id" data-receipt-id>TIKET #RF-001</span>
-              <span class="cozy-receipt-tag">Terkirim</span>
-            </div>
-            <div class="cozy-receipt-list">
-              <div class="cozy-receipt-item">
-                <span>Nama</span>
-                <strong data-receipt-nama>-</strong>
-              </div>
-              <div class="cozy-receipt-item">
-                <span>No. HP</span>
-                <strong data-receipt-phone>-</strong>
-              </div>
-              <div class="cozy-receipt-item">
-                <span>E-Wallet</span>
-                <strong data-receipt-ewallet>-</strong>
-              </div>
-              <div class="cozy-receipt-item">
-                <span>Barang</span>
-                <strong data-receipt-barang>-</strong>
-              </div>
-              <div class="cozy-receipt-item">
-                <span>Masalah</span>
-                <strong data-receipt-masalah>-</strong>
-              </div>
-              <div class="cozy-receipt-item">
-                <span>Waktu</span>
-                <strong data-receipt-time>-</strong>
+          <!-- STEP 3: SUBMISSION RECEIPT (WHITE BASE) -->
+          <div class="cozy-card-body xmas-card-body" data-receipt-panel hidden>
+            <div class="xmas-success-banner">
+              <span class="cozy-success-icon" aria-hidden="true">🎄✨</span>
+              <div>
+                <h2>Ho Ho Ho! Laporanmu Udah Masuk!</h2>
+                <p>Makasih udah kabarin ya! Secret Santa bakal cek dan kirim transfer <strong>Rp 50.000</strong> ke e-wallet kamu. Merry Christmas! 🎅</p>
               </div>
             </div>
-          </div>
 
-          <div class="cozy-action-pair">
-            <button type="button" class="cozy-btn cozy-btn--primary" id="new-refund-btn" data-new-refund>
-              Kirim Laporan Lagi
-            </button>
-            <button type="button" class="cozy-btn cozy-btn--outline" id="receipt-lock-btn" data-logout-btn>
-              Tutup Akses
-            </button>
+            <div class="xmas-receipt" aria-label="Ringkasan pengajuan refund">
+              <div class="xmas-receipt-top">
+                <span class="cozy-receipt-id" data-receipt-id>TIKET #RF-001</span>
+                <span class="xmas-receipt-tag">🎁 Terkirim</span>
+              </div>
+              <div class="cozy-receipt-list">
+                <div class="cozy-receipt-item">
+                  <span>Nama</span>
+                  <strong data-receipt-nama>-</strong>
+                </div>
+                <div class="cozy-receipt-item">
+                  <span>No. HP</span>
+                  <strong data-receipt-phone>-</strong>
+                </div>
+                <div class="cozy-receipt-item">
+                  <span>E-Wallet</span>
+                  <strong data-receipt-ewallet>-</strong>
+                </div>
+                <div class="cozy-receipt-item">
+                  <span>Barang</span>
+                  <strong data-receipt-barang>-</strong>
+                </div>
+                <div class="cozy-receipt-item">
+                  <span>Masalah</span>
+                  <strong data-receipt-masalah>-</strong>
+                </div>
+                <div class="cozy-receipt-item">
+                  <span>Waktu</span>
+                  <strong data-receipt-time>-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="cozy-action-pair">
+              <button type="button" class="xmas-btn xmas-btn--red" id="new-refund-btn" data-new-refund>
+                🎁 Kirim Lagi
+              </button>
+              <button type="button" class="xmas-btn xmas-btn--outline" id="receipt-lock-btn" data-logout-btn>
+                🔒 Tutup Akses
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <footer class="cozy-footer">
-      <span>Merry Christmas &amp; Happy Holidays • Secret Santa Gift Care</span>
+    <footer class="xmas-footer">
+      <span>🎄❄️ MERRY CHRISTMAS &amp; HAPPY NEW YEAR 2026 • SECRET SANTA GIFT CARE 🎅🎁🔔</span>
     </footer>
   </div>
 

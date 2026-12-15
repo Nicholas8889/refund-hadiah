@@ -147,26 +147,26 @@
   function setUserEditorialCopy(step) {
     if (role !== "user" || !editorialKicker) return;
     if (step === "locked") {
-      editorialKicker.textContent = "Merry Christmas • Edisi Santai";
+      editorialKicker.textContent = "🎅 Merry Christmas • Ho Ho Ho! 🎄";
       editorialTitle.innerHTML = "Ada kendala sama kado <em>Secret Santa</em>-mu?";
       editorialLead.innerHTML =
         "Santai aja! Masukin kode 4 angka yang ada di kartu kado, terus ceritain kendalanya. Nanti Secret Santa bakal kirim balasan <strong>Rp 50.000</strong> langsung ke e-wallet kamu.";
-      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Akses 4 Digit PIN';
-      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Refund Rp 50.000 via E-Wallet';
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>🔑 Akses 4 Digit PIN';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>💸 Refund Rp 50.000 via E-Wallet';
     } else if (step === "form") {
-      editorialKicker.textContent = "Step 2 • Form Refund Hadiah";
+      editorialKicker.textContent = "🎁 Step 2 • Form Refund Natal 🎄";
       editorialTitle.innerHTML = "Isi data <em>e-wallet</em> &amp; ceritain kendalanya";
       editorialLead.innerHTML =
         "Tulis nama, nomor HP, e-wallet tujuan, sama barang hadiahnya ya. Secret Santa bakal transfer balasan <strong>Rp 50.000</strong> ke e-wallet kamu.";
-      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Pilih via Dropdown';
-      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Balasan Rp 50.000';
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>🎁 Pilih via Dropdown';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>💸 Balasan Rp 50.000';
     } else if (step === "receipt") {
-      editorialKicker.textContent = "Makasih Ya • Happy Holidays";
+      editorialKicker.textContent = "🎄 Makasih Ya • Merry Christmas! 🎅";
       editorialTitle.innerHTML = "Laporanmu udah <em>terkirim</em> ke Secret Santa!";
       editorialLead.innerHTML =
         "Duduk santai aja dulu, laporan dan info e-wallet kamu udah diterima Admin untuk diproses transfer <strong>Rp 50.000</strong>.";
-      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Status: Terkirim';
-      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Balasan Rp 50.000';
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>✅ Status: Terkirim';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>💸 Balasan Rp 50.000';
     }
   }
 
