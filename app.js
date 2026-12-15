@@ -221,26 +221,26 @@
   function setUserEditorialCopy(step) {
     if (role !== "user" || !editorialKicker) return;
     if (step === "locked") {
-      editorialKicker.textContent = "01 / Penerima Hadiah";
-      editorialTitle.innerHTML = "Klaim <em>Refund</em><br />Hadiah Secret Santa.";
-      editorialLead.textContent =
-        "Hadiah Secret Santa yang kamu terima bermasalah? Masukkan kode akses 4 angka untuk mengajukan refund — pengembalian akan dibalas via transfer saldo Rp 50.000 ke e-wallet kamu.";
-      metaVal1.innerHTML = '<span class="dot-red" aria-hidden="true"></span>PIN 4 Angka';
-      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Rp 50.000 via E-Wallet';
+      editorialKicker.textContent = "Merry Christmas • Edisi Santai";
+      editorialTitle.innerHTML = "Ada kendala sama kado <em>Secret Santa</em>-mu?";
+      editorialLead.innerHTML =
+        "Santai aja! Masukin kode 4 angka yang ada di kartu kado, terus ceritain kendalanya. Nanti Secret Santa bakal kirim balasan <strong>Rp 50.000</strong> langsung ke e-wallet kamu.";
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Akses 4 Digit PIN';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Refund Rp 50.000 via E-Wallet';
     } else if (step === "form") {
-      editorialKicker.textContent = "02 / Formulir Refund";
-      editorialTitle.innerHTML = "Isi Data <em>E-Wallet</em><br />&amp; Detail Kendala.";
-      editorialLead.textContent =
-        "Lengkapi nama, nomor telepon, e-wallet tujuan, pilihan barang dari dropdown, dan kendalanya. Secret Santa akan membalas refund sebesar Rp 50.000 ke e-wallet kamu.";
-      metaVal1.innerHTML = '<span class="dot-red" aria-hidden="true"></span>Pilih via Dropdown';
-      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Transfer Rp 50.000';
+      editorialKicker.textContent = "Step 2 • Form Refund Hadiah";
+      editorialTitle.innerHTML = "Isi data <em>e-wallet</em> &amp; ceritain kendalanya";
+      editorialLead.innerHTML =
+        "Tulis nama, nomor HP, e-wallet tujuan, sama barang hadiahnya ya. Secret Santa bakal transfer balasan <strong>Rp 50.000</strong> ke e-wallet kamu.";
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Pilih via Dropdown';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Balasan Rp 50.000';
     } else if (step === "receipt") {
-      editorialKicker.textContent = "03 / Konfirmasi Terkirim";
-      editorialTitle.innerHTML = "Laporan <em>Refund</em><br />Sudah Diterima.";
-      editorialLead.textContent =
-        "Terima kasih. Data pengajuan dan tujuan e-wallet kamu sudah masuk ke Admin untuk diproses transfer Rp 50.000.";
-      metaVal1.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Status: Terkirim';
-      metaVal2.innerHTML = '<span class="dot-red" aria-hidden="true"></span>Balasan Rp 50.000';
+      editorialKicker.textContent = "Makasih Ya • Happy Holidays";
+      editorialTitle.innerHTML = "Laporanmu udah <em>terkirim</em> ke Secret Santa!";
+      editorialLead.innerHTML =
+        "Duduk santai aja dulu, laporan dan info e-wallet kamu udah diterima Admin untuk diproses transfer <strong>Rp 50.000</strong>.";
+      metaVal1.innerHTML = '<span class="cozy-dot cozy-dot--green" aria-hidden="true"></span>Status: Terkirim';
+      metaVal2.innerHTML = '<span class="cozy-dot cozy-dot--red" aria-hidden="true"></span>Balasan Rp 50.000';
     }
   }
 

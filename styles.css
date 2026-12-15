@@ -6,18 +6,33 @@
   --rule: #111111;
   --rule-light: #d4d0c8;
 
-  /* Second color: Christmas Red */
+  /* Admin / Swiss colors */
   --red: #b91c1c;
   --red-hover: #991b1b;
   --red-tint: #fef2f2;
-
-  /* Third color: Christmas Pine Green */
   --green: #14532d;
   --green-hover: #0f3f22;
   --green-tint: #f0fdf4;
 
+  /* Warm Chill Casual Christmas Palette (User Side) */
+  --cozy-bg: #fbf6ee;
+  --cozy-card: #fffdf9;
+  --cozy-surface: #f5ede0;
+  --cozy-border: #e5d8c5;
+  --cozy-border-strong: #cdbba2;
+  --cozy-ink: #2b2118;
+  --cozy-muted: #6c5b4d;
+  --cozy-red: #c23b2b;
+  --cozy-red-hover: #a52e20;
+  --cozy-red-soft: #fdf0ed;
+  --cozy-green: #245c42;
+  --cozy-green-soft: #eef7f2;
+  --cozy-gold: #d99b26;
+  --cozy-gold-soft: #fef8e6;
+
   --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: "Instrument Serif", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-cozy-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -43,6 +58,666 @@ body {
   display: none !important;
 }
 
+/* =========================================================
+   USER SIDE: WARM, CHILL, CASUAL CHRISTMAS DESIGN
+   ========================================================= */
+body.is-user {
+  background-color: var(--cozy-bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(217, 155, 38, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(194, 59, 43, 0.08), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(36, 92, 66, 0.09), transparent 44%);
+  color: var(--cozy-ink);
+}
+
+.cozy-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cozy-nav {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cozy-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--cozy-ink);
+  font-family: var(--font-cozy-serif);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.cozy-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--cozy-red);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -6px rgba(194, 59, 43, 0.55);
+}
+
+.cozy-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cozy-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--cozy-border-strong);
+  background: var(--cozy-card);
+  color: var(--cozy-ink);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.cozy-pill-btn:hover {
+  background: var(--cozy-surface);
+  border-color: var(--cozy-ink);
+  transform: translateY(-1px);
+}
+
+.cozy-pill-btn--ghost {
+  background: transparent;
+}
+
+.cozy-main {
+  width: 100%;
+  max-width: 580px;
+  margin: 18px auto 36px;
+  padding: 0 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.cozy-hero-intro {
+  text-align: center;
+}
+
+.cozy-badge-row {
+  margin-bottom: 12px;
+}
+
+.cozy-holiday-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--cozy-gold-soft);
+  border: 1px solid #f0d79a;
+  color: #7c5210;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cozy-title {
+  margin: 0 0 12px;
+  font-family: var(--font-cozy-serif);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cozy-ink);
+}
+
+.cozy-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--cozy-red);
+}
+
+.cozy-lead {
+  margin: 0 auto 18px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--cozy-muted);
+}
+
+.cozy-lead strong {
+  color: var(--cozy-ink);
+}
+
+.cozy-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cozy-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid var(--cozy-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cozy-ink);
+}
+
+.cozy-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.cozy-dot--red {
+  background: var(--cozy-red);
+}
+
+.cozy-dot--green {
+  background: var(--cozy-green);
+}
+
+/* Cozy Main Card */
+.cozy-card {
+  background: var(--cozy-card);
+  border: 1px solid var(--cozy-border);
+  border-radius: 24px;
+  box-shadow: 0 18px 46px -18px rgba(82, 53, 26, 0.16);
+  overflow: hidden;
+}
+
+.cozy-card-garland {
+  padding: 10px 24px 0;
+  background: linear-gradient(180deg, #faf3e8 0%, rgba(255, 253, 249, 0) 100%);
+}
+
+.cozy-card-garland svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.cozy-card-body {
+  padding: 18px 28px 28px;
+}
+
+.cozy-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cozy-card-title {
+  margin: 0;
+  font-family: var(--font-cozy-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cozy-ink);
+}
+
+.cozy-step-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--cozy-red-soft);
+  color: var(--cozy-red);
+  white-space: nowrap;
+}
+
+.cozy-step-pill--green {
+  background: var(--cozy-green-soft);
+  color: var(--cozy-green);
+}
+
+/* Cozy 4-Digit PIN */
+.cozy-pin-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cozy-ink);
+}
+
+.cozy-toggle-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cozy-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.cozy-toggle-btn:hover {
+  background: var(--cozy-surface);
+  color: var(--cozy-ink);
+}
+
+.cozy-pin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cozy-pin-box {
+  width: 100%;
+  height: 68px;
+  border-radius: 16px;
+  border: 1.5px solid var(--cozy-border-strong);
+  background: var(--cozy-bg);
+  color: var(--cozy-ink);
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  caret-color: var(--cozy-red);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.cozy-pin-box:focus {
+  background: #ffffff;
+  border-color: var(--cozy-red);
+  box-shadow: 0 0 0 4px rgba(194, 59, 43, 0.14);
+  transform: translateY(-1px);
+}
+
+.cozy-pin-box.is-filled {
+  background: #ffffff;
+}
+
+.cozy-pin-box.is-error {
+  border-color: var(--cozy-red);
+  background: var(--cozy-red-soft);
+}
+
+.cozy-pin-grid.shake {
+  animation: pin-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.cozy-feedback {
+  min-height: 22px;
+  margin: 10px 0 18px;
+  font-size: 13px;
+  color: var(--cozy-muted);
+}
+
+.cozy-feedback.is-error {
+  color: var(--cozy-red);
+  font-weight: 600;
+}
+
+.cozy-feedback.is-success {
+  color: var(--cozy-green);
+  font-weight: 600;
+}
+
+/* Cozy Buttons */
+.cozy-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 160ms ease, transform 150ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.cozy-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cozy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cozy-btn--primary {
+  background: var(--cozy-red);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(194, 59, 43, 0.6);
+}
+
+.cozy-btn--primary:hover:not(:disabled) {
+  background: var(--cozy-red-hover);
+  transform: translateY(-1px);
+}
+
+.cozy-btn--outline {
+  background: var(--cozy-bg);
+  color: var(--cozy-ink);
+  border: 1.5px solid var(--cozy-border-strong);
+}
+
+.cozy-btn--outline:hover:not(:disabled) {
+  background: var(--cozy-surface);
+  border-color: var(--cozy-ink);
+}
+
+.cozy-demo-strip {
+  margin-top: 18px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--cozy-bg);
+  border: 1px dashed var(--cozy-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--cozy-muted);
+}
+
+.cozy-demo-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--cozy-ink);
+  background: #ffffff;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cozy-border);
+}
+
+/* Cozy Secret Santa Banner */
+.cozy-santa-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--cozy-green-soft);
+  border: 1px solid #cce3d6;
+  margin-bottom: 20px;
+}
+
+.cozy-santa-icon {
+  font-size: 20px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.cozy-santa-title {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cozy-green);
+}
+
+.cozy-santa-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cozy-ink);
+}
+
+/* Cozy Form Controls */
+.cozy-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cozy-row-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+}
+
+.cozy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cozy-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cozy-ink);
+}
+
+.cozy-input,
+.cozy-select,
+.cozy-textarea {
+  width: 100%;
+  border: 1.5px solid var(--cozy-border-strong);
+  border-radius: 13px;
+  background: var(--cozy-bg);
+  color: var(--cozy-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cozy-input::placeholder,
+.cozy-textarea::placeholder {
+  color: #9b8a7a;
+  font-weight: 400;
+}
+
+.cozy-select {
+  appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232B2118' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+
+.cozy-textarea {
+  min-height: 108px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.cozy-input:focus,
+.cozy-select:focus,
+.cozy-textarea:focus {
+  background: #ffffff;
+  border-color: var(--cozy-red);
+  box-shadow: 0 0 0 4px rgba(194, 59, 43, 0.12);
+}
+
+.cozy-input.has-error,
+.cozy-select.has-error,
+.cozy-textarea.has-error {
+  border-color: var(--cozy-red);
+  background: var(--cozy-red-soft);
+}
+
+.cozy-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cozy-muted);
+}
+
+.cozy-error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cozy-red);
+}
+
+/* Cozy Receipt */
+.cozy-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--cozy-green-soft);
+  border: 1px solid #cce3d6;
+  margin-bottom: 18px;
+}
+
+.cozy-success-icon {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.cozy-success-banner h2 {
+  margin: 0 0 3px;
+  font-family: var(--font-cozy-serif);
+  font-size: 17px;
+  color: var(--cozy-green);
+}
+
+.cozy-success-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cozy-ink);
+}
+
+.cozy-receipt {
+  border-radius: 16px;
+  border: 1px solid var(--cozy-border);
+  background: var(--cozy-bg);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.cozy-receipt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: var(--cozy-surface);
+  border-bottom: 1px solid var(--cozy-border);
+}
+
+.cozy-receipt-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cozy-ink);
+}
+
+.cozy-receipt-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cozy-green);
+  color: #ffffff;
+}
+
+.cozy-receipt-list {
+  display: grid;
+}
+
+.cozy-receipt-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--cozy-border);
+  font-size: 13px;
+}
+
+.cozy-receipt-item:last-child {
+  border-bottom: 0;
+}
+
+.cozy-receipt-item span {
+  color: var(--cozy-muted);
+  font-weight: 500;
+}
+
+.cozy-receipt-item strong {
+  color: var(--cozy-ink);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.cozy-action-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cozy-footer {
+  text-align: center;
+  padding: 16px 20px 24px;
+  font-size: 12px;
+  color: var(--cozy-muted);
+}
+
+@media (max-width: 540px) {
+  .cozy-nav {
+    padding: 16px 16px 6px;
+  }
+
+  .cozy-main {
+    padding: 0 14px;
+  }
+
+  .cozy-card-body {
+    padding: 16px 20px 24px;
+  }
+
+  .cozy-pin-grid {
+    gap: 8px;
+  }
+
+  .cozy-pin-box {
+    height: 60px;
+    font-size: 22px;
+    border-radius: 13px;
+  }
+
+  .cozy-row-2,
+  .cozy-action-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .cozy-receipt-item {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+/* =========================================================
+   ADMIN SIDE: SWISS + EDITORIAL DESIGN (PRESERVED)
+   ========================================================= */
 .page-shell {
   min-height: 100dvh;
   display: flex;
@@ -51,7 +726,6 @@ body {
   background-color: var(--white);
 }
 
-/* Editorial Masthead */
 .masthead {
   border-bottom: 1.5px solid var(--rule);
   background: var(--white);
@@ -149,7 +823,6 @@ body.is-admin .brand-swiss-mark {
   border-color: var(--ink);
 }
 
-/* Main Swiss + Editorial Two-Column Grid (Gate & User Form) */
 .editorial-wrap {
   width: 100%;
   max-width: 1120px;
@@ -173,7 +846,6 @@ body.is-admin .brand-swiss-mark {
   background: var(--white);
 }
 
-/* Left Column: Editorial Story */
 .editorial-col {
   padding: 36px 40px 36px 0;
   border-right: 1px solid var(--ink);
@@ -301,7 +973,6 @@ body.is-admin .editorial-title em {
   flex-shrink: 0;
 }
 
-/* Right Column: Gate & Form */
 .gate-col {
   padding: 36px 0 36px 40px;
   display: flex;
@@ -344,11 +1015,6 @@ body.is-admin .gate-step {
   color: var(--green);
 }
 
-.gate-step--green {
-  color: var(--green);
-}
-
-/* 4-Digit PIN */
 .pin-fieldset {
   border: 0;
   margin: 0 0 12px;
@@ -430,6 +1096,32 @@ body.is-admin .pin-box:focus {
   background: var(--red-tint);
 }
 
+/* Override .pin-box inside .cozy-pin-grid so cozy styles win cleanly */
+.cozy-pin-grid .cozy-pin-box {
+  height: 68px;
+  border-radius: 16px;
+  border: 1.5px solid var(--cozy-border-strong);
+  background: var(--cozy-bg);
+  color: var(--cozy-ink);
+  font-size: 26px;
+  caret-color: var(--cozy-red);
+}
+
+.cozy-pin-grid .cozy-pin-box:focus {
+  background: #ffffff;
+  border-color: var(--cozy-red);
+  box-shadow: 0 0 0 4px rgba(194, 59, 43, 0.14);
+}
+
+.cozy-pin-grid .cozy-pin-box.is-filled {
+  background: #ffffff;
+}
+
+.cozy-pin-grid .cozy-pin-box.is-error {
+  border-color: var(--cozy-red);
+  background: var(--cozy-red-soft);
+}
+
 .pin-grid.shake {
   animation: pin-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
@@ -459,41 +1151,10 @@ body.is-admin .pin-box:focus {
   font-weight: 600;
 }
 
-/* Swiss Refund Form Controls */
 .form-stack {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.form-row-2col {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 12px;
-}
-
-.secret-santa-notice {
-  padding: 12px 14px;
-  border: 1.5px solid var(--green);
-  background: var(--green-tint);
-  margin-bottom: 18px;
-}
-
-.secret-santa-notice-kicker {
-  margin: 0 0 3px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green);
-}
-
-.secret-santa-notice-text {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink);
 }
 
 .field-group {
@@ -548,12 +1209,6 @@ body.is-admin .pin-box:focus {
   transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
-.field-input::placeholder,
-.field-textarea::placeholder {
-  color: #71717a;
-  font-weight: 400;
-}
-
 .field-select {
   appearance: none;
   padding-right: 40px;
@@ -561,19 +1216,6 @@ body.is-admin .pin-box:focus {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-}
-
-.field-textarea {
-  min-height: 104px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.field-input:focus,
-.field-select:focus,
-.field-textarea:focus {
-  border-color: var(--red);
-  box-shadow: inset 0 0 0 1px var(--red);
 }
 
 body.is-admin .field-input:focus,
@@ -597,14 +1239,6 @@ body.is-admin .field-textarea:focus {
   color: var(--red);
 }
 
-.field-hint {
-  margin: 0;
-  font-size: 12px;
-  color: var(--ink);
-  opacity: 0.78;
-}
-
-/* Crisp Swiss Buttons */
 .btn {
   width: 100%;
   min-height: 46px;
@@ -640,17 +1274,6 @@ body.is-admin .field-textarea:focus {
   cursor: not-allowed;
 }
 
-.btn-primary--user {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--white);
-}
-
-.btn-primary--user:hover:not(:disabled) {
-  background: var(--red-hover);
-  border-color: var(--red-hover);
-}
-
 .btn-primary--admin {
   background: var(--green);
   border-color: var(--green);
@@ -673,13 +1296,6 @@ body.is-admin .field-textarea:focus {
   color: var(--white);
 }
 
-.action-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-/* Demo Bar */
 .demo-note {
   margin-top: 18px;
   padding: 10px 12px;
@@ -701,39 +1317,6 @@ body.is-admin .field-textarea:focus {
   background: var(--white);
   padding: 2px 8px;
   border: 1px solid var(--ink);
-}
-
-/* Status & Receipt Panel */
-.status-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px;
-  border: 1.5px solid var(--green);
-  background: var(--green-tint);
-  margin-bottom: 18px;
-}
-
-.status-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--green);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.status-banner h2,
-.status-banner h3 {
-  margin: 0 0 2px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.status-banner p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink);
 }
 
 .receipt-card {
@@ -907,7 +1490,6 @@ body.is-admin .field-textarea:focus {
   color: var(--red);
 }
 
-/* Catalog Chips (Daftar Barang Aktif) */
 .item-chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -958,7 +1540,6 @@ body.is-admin .field-textarea:focus {
   color: var(--red);
 }
 
-/* Auto-message box inside Lihat Message Singkat */
 .auto-msg-callout {
   padding: 12px 14px;
   border: 1.5px solid var(--red);
@@ -983,7 +1564,6 @@ body.is-admin .field-textarea:focus {
   color: var(--ink);
 }
 
-/* Submissions List */
 .filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -1100,7 +1680,6 @@ body.is-admin .field-textarea:focus {
   color: var(--ink);
 }
 
-/* Editorial Footer */
 .footer {
   border-top: 1px solid var(--rule-light);
   padding: 16px 24px;
@@ -1160,11 +1739,6 @@ body.is-admin .field-textarea:focus {
   .pin-box {
     height: 58px;
     font-size: 24px;
-  }
-
-  .action-row,
-  .form-row-2col {
-    grid-template-columns: 1fr;
   }
 
   .receipt-row {
