@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard • Refund Hadiah</title>
+  <meta name="description" content="Portal Admin untuk menambah daftar barang, memantau laporan refund, dan melihat pesan otomatis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-admin">
+  <div class="page-shell" data-pin-gate data-role="admin">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a href="./admin.html" class="brand">
+          <span class="brand-swiss-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Admin • Refund Hadiah</span>
+            <span class="brand-edition">Panel Barang &amp; Laporan Masuk</span>
+          </span>
+        </a>
+
+        <div class="masthead-actions">
+          <button type="button" class="role-switch role-switch--subtle" id="header-lock-btn" data-logout-btn hidden>
+            Kunci Admin
+          </button>
+          <a href="./index.html" class="role-switch" id="nav-to-user">
+            <span aria-hidden="true">←</span>
+            <span>Halaman User</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="editorial-wrap" id="admin-main-wrap">
+      <!-- STEP 1: ADMIN PIN GATE -->
+      <section class="swiss-grid" data-entry-panel aria-labelledby="admin-gate-title">
+        <div class="editorial-col">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker-index">02 / Area Admin</span>
+              <span class="kicker-tag">Kontrol Pengajuan</span>
+            </div>
+
+            <h1 class="editorial-title" id="admin-gate-title">
+              Kendali <em>Admin</em><br />&amp; Pesan Otomatis.
+            </h1>
+
+            <p class="editorial-lead">
+              Masuk dengan PIN Admin 4 angka untuk menambah barang hadiah ke dropdown user, melihat pesan pengajuan, dan memantau Auto-Message dari Barang A.
+            </p>
+          </div>
+
+          <div class="editorial-meta">
+            <div class="meta-item">
+              <span class="meta-label">Keamanan</span>
+              <span class="meta-value"><span class="dot-green" aria-hidden="true"></span>PIN Khusus Admin</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Aturan</span>
+              <span class="meta-value"><span class="dot-red" aria-hidden="true"></span>Auto-Note Barang A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-col">
+          <div class="gate-box">
+            <div class="gate-header">
+              <h2 class="gate-heading">Gerbang Masuk Admin</h2>
+              <span class="gate-step">Otorisasi</span>
+            </div>
+
+            <form data-pin-form novalidate>
+              <fieldset class="pin-fieldset">
+                <div class="pin-legend">
+                  <span>PIN Admin (4 Digit)</span>
+                  <button
+                    type="button"
+                    class="toggle-visibility"
+                    id="admin-toggle-pin"
+                    data-toggle-visibility
+                    aria-pressed="false"
+                  >
+                    Tampilkan kode
+                  </button>
+                </div>
+
+                <div class="pin-grid" data-pin-grid>
+                  <input class="pin-box" id="admin-pin-1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit pertama PIN Admin" required />
+                  <input class="pin-box" id="admin-pin-2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit kedua PIN Admin" required />
+                  <input class="pin-box" id="admin-pin-3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit ketiga PIN Admin" required />
+                  <input class="pin-box" id="admin-pin-4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit keempat PIN Admin" required />
+                </div>
+              </fieldset>
+
+              <p class="feedback" data-feedback role="status" aria-live="polite">
+                Masukkan 4 digit PIN Admin untuk melanjutkan.
+              </p>
+
+              <button type="submit" class="btn btn-primary--admin" id="admin-submit-btn" data-submit-btn disabled>
+                Masuk ke Dashboard Admin
+              </button>
+            </form>
+
+            <div class="demo-note">
+              <span>PIN demo untuk uji tampilan:</span>
+              <code class="demo-code">9999</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: ADMIN DASHBOARD -->
+      <section class="admin-board" data-unlocked-panel hidden aria-labelledby="admin-dash-title">
+        <!-- Editorial Header Strip -->
+        <div class="admin-header-strip">
+          <div>
+            <div class="kicker-row" style="margin-bottom: 10px;">
+              <span class="kicker-index">Dashboard Admin</span>
+              <span class="kicker-tag kicker-tag--red">Sesi Aktif</span>
+            </div>
+            <h1 class="editorial-title" id="admin-dash-title" style="margin-bottom: 0; font-size: clamp(26px, 3.4vw, 36px);">
+              Kelola <em>Barang</em> &amp; Laporan Masuk.
+            </h1>
+          </div>
+
+          <div class="admin-stats" aria-label="Ringkasan data">
+            <div class="stat-block">
+              <span class="meta-label">Total Laporan</span>
+              <span class="stat-num" id="stat-total">0</span>
+            </div>
+            <div class="stat-block">
+              <span class="meta-label">Auto-Message</span>
+              <span class="stat-num stat-num--red" id="stat-auto">0</span>
+            </div>
+            <div class="stat-block">
+              <span class="meta-label">Total Barang</span>
+              <span class="stat-num stat-num--green" id="stat-items">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Swiss Workspace -->
+        <div class="admin-columns">
+          <!-- LEFT COLUMN: 1) Form Tambah Barang Singkat + 2) Form Lihat Message Singkat -->
+          <div class="admin-panel-left">
+            <!-- FORM TAMBAH BARANG SINGKAT -->
+            <div>
+              <div class="section-bar">
+                <h2 class="section-bar-title">Form Tambah Barang Singkat</h2>
+                <span class="section-bar-tag">Dropdown User</span>
+              </div>
+
+              <form class="form-stack" id="add-item-form" novalidate>
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="new-item-name">Nama Barang</label>
+                    <span class="field-req">Wajib</span>
+                  </div>
+                  <input
+                    class="field-input"
+                    id="new-item-name"
+                    type="text"
+                    placeholder="Contoh: Barang E — Tumbler Natal"
+                    required
+                  />
+                  <p class="field-error" id="err-new-item" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="new-item-auto">Pesan Otomatis (Bila Dipilih)</label>
+                    <span class="field-req field-req--muted">Opsional</span>
+                  </div>
+                  <input
+                    class="field-input"
+                    id="new-item-auto"
+                    type="text"
+                    placeholder="Kosongkan jika tidak butuh auto-message"
+                  />
+                </div>
+
+                <button type="submit" class="btn btn-primary--admin" id="add-item-btn">
+                  + Tambah ke Daftar Barang
+                </button>
+              </form>
+
+              <p class="feedback" id="add-item-feedback" style="margin: 10px 0 0; min-height: 18px;" aria-live="polite"></p>
+
+              <div class="item-chip-list" id="admin-item-list" aria-label="Daftar barang aktif"></div>
+            </div>
+
+            <!-- FORM / PANEL LIHAT MESSAGE SINGKAT -->
+            <div style="border-top: 1px solid var(--rule-light); padding-top: 24px;">
+              <div class="section-bar">
+                <h2 class="section-bar-title">Form Lihat Message Singkat</h2>
+                <span class="section-bar-tag section-bar-tag--red">Detail Pesan</span>
+              </div>
+
+              <form class="form-stack" id="view-message-form" novalidate>
+                <div class="field-group">
+                  <label class="field-label" for="select-ticket">Pilih Pengajuan / Tiket</label>
+                  <select class="field-select" id="select-ticket">
+                    <option value="">-- Pilih tiket untuk lihat pesan --</option>
+                  </select>
+                </div>
+              </form>
+
+              <div id="message-viewer-body" style="margin-top: 14px;">
+                <div class="empty-box">Pilih salah satu pengajuan di daftar atau dari dropdown di atas untuk melihat pesan lengkapnya.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Daftar Pengajuan Masuk -->
+          <div class="admin-panel-right">
+            <div class="section-bar" style="margin-bottom: 6px;">
+              <h2 class="section-bar-title">Pengajuan Refund Masuk</h2>
+              <span class="section-bar-tag">Real-time Browser Sync</span>
+            </div>
+
+            <div class="filter-row">
+              <select class="field-select" id="filter-barang" aria-label="Filter berdasarkan barang" style="max-width: 240px; padding-top: 8px; padding-bottom: 8px; font-size: 13px;">
+                <option value="ALL">Semua Barang</option>
+              </select>
+
+              <button type="button" class="btn btn-secondary btn--sm" id="reset-demo-btn">
+                Reset Data Demo
+              </button>
+            </div>
+
+            <div class="submission-list" id="admin-submission-list" role="region" aria-label="Daftar pengajuan refund"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>AREA TERBATAS ADMIN • REFUND HADIAH</span>
+        <span class="footer-accent">
+          <span class="dot-red" aria-hidden="true"></span>
+          <span class="dot-green" aria-hidden="true"></span>
+          <span>EDISI NATAL 2026</span>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

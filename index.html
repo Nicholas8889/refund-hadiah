@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Refund Hadiah</title>
+  <meta name="description" content="Masukkan kode akses 4 angka dan isi formulir refund barang hadiah." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell" data-pin-gate data-role="user">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a href="./index.html" class="brand">
+          <span class="brand-swiss-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+              <path d="M12 3v18M3 12h18" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Refund Hadiah</span>
+            <span class="brand-edition">Edisi Desember • Pengajuan Penerima</span>
+          </span>
+        </a>
+
+        <div class="masthead-actions">
+          <button type="button" class="role-switch role-switch--subtle" id="header-lock-btn" data-logout-btn hidden>
+            Kunci Akses
+          </button>
+          <a href="./admin.html" class="role-switch" id="nav-to-admin">
+            <span>Portal Admin</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="editorial-wrap">
+      <section class="swiss-grid" aria-labelledby="user-editorial-title">
+        <!-- Editorial Left Column -->
+        <div class="editorial-col">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker-index" data-editorial-kicker>01 / Penerima Hadiah</span>
+              <span class="kicker-tag">Edisi Natal</span>
+            </div>
+
+            <h1 class="editorial-title" id="user-editorial-title" data-editorial-title>
+              Klaim <em>Refund</em><br />Barang Hadiah.
+            </h1>
+
+            <p class="editorial-lead" data-editorial-lead>
+              Paket hadiah yang diterima bermasalah atau tidak sesuai? Masukkan kode akses 4 angka yang tertera pada kartu kiriman untuk membuka formulir pengajuan refund.
+            </p>
+          </div>
+
+          <div class="editorial-meta">
+            <div class="meta-item">
+              <span class="meta-label" data-meta-label-1>Otorisasi</span>
+              <span class="meta-value" data-meta-value-1><span class="dot-red" aria-hidden="true"></span>PIN 4 Angka</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-meta-label-2>Tujuan</span>
+              <span class="meta-value" data-meta-value-2><span class="dot-green" aria-hidden="true"></span>Langsung ke Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Step 1 (PIN Gate) -> Step 2 (User Refund Form) -> Step 3 (Receipt) -->
+        <div class="gate-col">
+          <!-- STEP 1: PIN ENTRY -->
+          <div class="gate-box" data-entry-panel>
+            <div class="gate-header">
+              <h2 class="gate-heading">Gerbang Masuk User</h2>
+              <span class="gate-step">Langkah 01</span>
+            </div>
+
+            <form data-pin-form novalidate>
+              <fieldset class="pin-fieldset">
+                <div class="pin-legend">
+                  <span>Kode Akses (4 Digit)</span>
+                  <button
+                    type="button"
+                    class="toggle-visibility"
+                    id="user-toggle-pin"
+                    data-toggle-visibility
+                    aria-pressed="false"
+                  >
+                    Tampilkan kode
+                  </button>
+                </div>
+
+                <div class="pin-grid" data-pin-grid>
+                  <input class="pin-box" id="user-pin-1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit pertama" required />
+                  <input class="pin-box" id="user-pin-2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit kedua" required />
+                  <input class="pin-box" id="user-pin-3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit ketiga" required />
+                  <input class="pin-box" id="user-pin-4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit keempat" required />
+                </div>
+              </fieldset>
+
+              <p class="feedback" data-feedback role="status" aria-live="polite">
+                Masukkan 4 digit angka untuk melanjutkan.
+              </p>
+
+              <button type="submit" class="btn btn-primary--user" id="user-submit-btn" data-submit-btn disabled>
+                Buka Form Refund
+              </button>
+            </form>
+
+            <div class="demo-note">
+              <span>Kode demo untuk uji tampilan:</span>
+              <code class="demo-code">2026</code>
+            </div>
+          </div>
+
+          <!-- STEP 2: USER REFUND FORM -->
+          <div class="gate-box" data-form-panel hidden>
+            <div class="gate-header">
+              <h2 class="gate-heading">Formulir Pengajuan Refund</h2>
+              <span class="gate-step gate-step--green">Akses Terbuka</span>
+            </div>
+
+            <form class="form-stack" id="refund-form" data-refund-form novalidate>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="refund-nama">Nama Penerima</label>
+                  <span class="field-req">Wajib</span>
+                </div>
+                <input
+                  class="field-input"
+                  id="refund-nama"
+                  name="nama"
+                  type="text"
+                  placeholder="Contoh: Nadia Pratama"
+                  autocomplete="name"
+                  required
+                />
+                <p class="field-error" id="err-nama" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="refund-barang">Pilih Barang Hadiah</label>
+                  <span class="field-req">Wajib</span>
+                </div>
+                <select class="field-select" id="refund-barang" name="barang" required>
+                  <option value="" selected disabled>-- Pilih barang dari daftar --</option>
+                  <option value="Barang A">Barang A</option>
+                  <option value="Barang B">Barang B</option>
+                  <option value="Barang C">Barang C</option>
+                  <option value="Barang D">Barang D</option>
+                </select>
+                <p class="field-hint">Pilih barang sesuai isi paket hadiah yang kamu terima.</p>
+                <p class="field-error" id="err-barang" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="refund-masalah">Masalah / Keluhan</label>
+                  <span class="field-req">Wajib</span>
+                </div>
+                <textarea
+                  class="field-textarea"
+                  id="refund-masalah"
+                  name="masalah"
+                  placeholder="Ceritakan singkat kondisi barang atau kendala yang ditemukan..."
+                  required
+                ></textarea>
+                <p class="field-error" id="err-masalah" hidden></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary--user" id="refund-submit-btn">
+                Kirim Pengajuan Refund
+              </button>
+            </form>
+          </div>
+
+          <!-- STEP 3: SUBMISSION RECEIPT -->
+          <div class="gate-box" data-receipt-panel hidden>
+            <div class="status-banner">
+              <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <div>
+                <h2>Pengajuan Berhasil Dikirim</h2>
+                <p>Laporan refund kamu sudah tercatat dan diteruskan ke halaman Admin.</p>
+              </div>
+            </div>
+
+            <div class="receipt-card" aria-label="Ringkasan pengajuan refund">
+              <div class="receipt-head">
+                <span class="receipt-id" data-receipt-id>TIKET #RF-001</span>
+                <span class="receipt-badge">Terkirim</span>
+              </div>
+              <div class="receipt-rows">
+                <div class="receipt-row">
+                  <span class="receipt-key">Nama</span>
+                  <span class="receipt-val" data-receipt-nama>-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">Barang</span>
+                  <span class="receipt-val" data-receipt-barang>-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">Masalah</span>
+                  <span class="receipt-val" data-receipt-masalah>-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">Waktu</span>
+                  <span class="receipt-val" data-receipt-time>-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary--user" id="new-refund-btn" data-new-refund>
+                Ajukan Lagi
+              </button>
+              <button type="button" class="btn btn-secondary" id="receipt-lock-btn" data-logout-btn>
+                Kunci Akses
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>PORTAL REFUND HADIAH • AKSES 4 DIGIT</span>
+        <span class="footer-accent">
+          <span class="dot-red" aria-hidden="true"></span>
+          <span class="dot-green" aria-hidden="true"></span>
+          <span>EDISI NATAL 2026</span>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
