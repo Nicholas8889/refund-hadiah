@@ -1,108 +1,21 @@
 /**
- * Logika Gerbang PIN 4 Angka, Form User (dengan No. Telepon & E-Wallet Secret Santa Rp 50.000),
- * dan Dashboard Admin (Tambah Barang + Lihat Message Singkat).
+ * Logika Gerbang PIN 4 Angka, Form User, dan Dashboard Admin.
+ * Semua request dikirim ke Serverless API (/api/auth, /api/items, /api/refund)
+ * sehingga endpoint penyimpanan eksternal tidak pernah terlihat oleh user.
  */
 
 (function () {
-  const DEMO_PINS = {
-    user: "2026",
-    admin: "9999"
-  };
-
-  const STORAGE_KEY_SUBMISSIONS = "refund_hadiah_submissions_v1";
-  const STORAGE_KEY_ITEMS = "refund_hadiah_items_v1";
   const MAX_ATTEMPTS = 5;
   const LOCKOUT_SECONDS = 15;
-
-  const DEFAULT_ITEMS = [
-    {
-      name: "Barang A",
-      autoMessage:
-        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan proses transfer refund Secret Santa Rp 50.000 ke e-wallet user."
-    },
-    { name: "Barang B", autoMessage: "" },
-    { name: "Barang C", autoMessage: "" },
-    { name: "Barang D", autoMessage: "" }
-  ];
-
-  const DEFAULT_SUBMISSIONS = [
-    {
-      id: "RF-001",
-      nama: "Raka Mahendra",
-      phone: "081234567890",
-      ewallet: "GoPay",
-      barang: "Barang A",
-      masalah: "Kemasan luar penyok dan tutup bagian atas retak saat paket diterima.",
-      autoMessage:
-        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan proses transfer refund Secret Santa Rp 50.000 ke e-wallet user.",
-      status: "Baru",
-      createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString()
-    },
-    {
-      id: "RF-002",
-      nama: "Sinta Wijaya",
-      phone: "085712349876",
-      ewallet: "DANA",
-      barang: "Barang B",
-      masalah: "Warna yang dikirim tidak sesuai dengan kartu hadiah.",
-      autoMessage: null,
-      status: "Diproses",
-      createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString()
-    }
-  ];
 
   const root = document.querySelector("[data-pin-gate]");
   if (!root) return;
 
   const role = root.getAttribute("data-role") === "admin" ? "admin" : "user";
-  const sessionKey = `refund_hadiah_unlocked_${role}`;
+  const pinStorageKey = `refund_hadiah_pin_${role}`;
 
-  // Shared Storage Helpers
-  function loadItems() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
-      if (!raw) {
-        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(DEFAULT_ITEMS));
-        return [...DEFAULT_ITEMS];
-      }
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ITEMS];
-    } catch {
-      return [...DEFAULT_ITEMS];
-    }
-  }
-
-  function saveItems(items) {
-    localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
-  }
-
-  function loadSubmissions() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_SUBMISSIONS);
-      if (!raw) {
-        localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(DEFAULT_SUBMISSIONS));
-        return [...DEFAULT_SUBMISSIONS];
-      }
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      return parsed.map((item) => ({
-        phone: "-",
-        ewallet: "-",
-        ...item
-      }));
-    } catch {
-      return [];
-    }
-  }
-
-  function saveSubmissions(list) {
-    localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(list));
-  }
-
-  function addSubmission(entry) {
-    const list = loadSubmissions();
-    list.unshift(entry);
-    saveSubmissions(list);
+  function getSavedPin() {
+    return sessionStorage.getItem(pinStorageKey) || "";
   }
 
   function formatTimestamp(isoOrDate) {
@@ -114,6 +27,18 @@
       hour: "2-digit",
       minute: "2-digit"
     }).format(date);
+  }
+
+  async function apiJson(url, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: "Respon server tidak valid" }));
+    return { status: res.status, ...data };
   }
 
   // Common Elements
@@ -132,7 +57,7 @@
   const feedbackEl = root.querySelector("[data-feedback]");
   const logoutBtns = Array.from(root.querySelectorAll("[data-logout-btn]"));
 
-  // Editorial left-column elements (User side)
+  // Editorial / Intro elements (User side)
   const editorialKicker = root.querySelector("[data-editorial-kicker]");
   const editorialTitle = root.querySelector("[data-editorial-title]");
   const editorialLead = root.querySelector("[data-editorial-lead]");
@@ -143,6 +68,7 @@
   let failedAttempts = 0;
   let lockoutTimer = null;
   let lockoutRemaining = 0;
+  let isVerifyingPin = false;
 
   function setFeedback(message, type) {
     feedbackEl.textContent = message;
@@ -167,7 +93,7 @@
 
   function updateButtonState() {
     const complete = getPinValue().length === 4;
-    submitBtn.disabled = !complete || lockoutRemaining > 0;
+    submitBtn.disabled = !complete || lockoutRemaining > 0 || isVerifyingPin;
   }
 
   function clearInputs(focusFirst = true) {
@@ -244,13 +170,15 @@
     }
   }
 
-  function showUnlocked() {
-    sessionStorage.setItem(sessionKey, "1");
+  function showUnlocked(pinCode) {
+    if (pinCode) {
+      sessionStorage.setItem(pinStorageKey, pinCode);
+    }
     entryPanel.hidden = true;
     if (headerLockBtn) headerLockBtn.hidden = false;
 
     if (role === "user" && formPanel) {
-      renderUserDropdown();
+      loadUserDropdown();
       formPanel.hidden = false;
       if (receiptPanel) receiptPanel.hidden = true;
       setUserEditorialCopy("form");
@@ -259,12 +187,12 @@
     } else if (role === "admin" && unlockedPanel) {
       if (adminMainWrap) adminMainWrap.classList.add("editorial-wrap--top");
       unlockedPanel.hidden = false;
-      renderAdminDashboard();
+      refreshAdminDashboard();
     }
   }
 
   function showLocked() {
-    sessionStorage.removeItem(sessionKey);
+    sessionStorage.removeItem(pinStorageKey);
     if (headerLockBtn) headerLockBtn.hidden = true;
     if (unlockedPanel) unlockedPanel.hidden = true;
     if (formPanel) formPanel.hidden = true;
@@ -273,7 +201,12 @@
 
     entryPanel.hidden = false;
     setUserEditorialCopy("locked");
-    setFeedback("Masukkan 4 digit angka untuk melanjutkan.", null);
+    setFeedback(
+      role === "admin"
+        ? "Masukkan 4 digit PIN Admin untuk melanjutkan."
+        : "Ketik 4 angka dari kartu hadiahmu buat lanjut ya.",
+      null
+    );
     clearInputs(true);
   }
 
@@ -357,56 +290,78 @@
     updateInputMask();
   });
 
-  pinForm.addEventListener("submit", (event) => {
+  pinForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (lockoutRemaining > 0) return;
+    if (lockoutRemaining > 0 || isVerifyingPin) return;
 
     const code = getPinValue();
     if (code.length !== 4) return;
 
-    if (code === DEMO_PINS[role]) {
-      failedAttempts = 0;
-      setFeedback("Kode valid. Membuka halaman...", "success");
-      showUnlocked();
-    } else {
-      failedAttempts += 1;
-      triggerShake();
-      const remaining = MAX_ATTEMPTS - failedAttempts;
-      if (remaining <= 0) {
-        startLockout();
+    isVerifyingPin = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = "Memeriksa...";
+    updateButtonState();
+
+    try {
+      const res = await apiJson("/api/auth", {
+        method: "POST",
+        body: JSON.stringify({ role, pin: code })
+      });
+
+      if (res.ok) {
+        failedAttempts = 0;
+        setFeedback("Kode valid. Membuka halaman...", "success");
+        showUnlocked(code);
       } else {
-        setFeedback(
-          `Kode 4 angka salah. Sisa percobaan: ${remaining} kali.`,
-          "error"
-        );
-        setTimeout(() => clearInputs(true), 240);
+        failedAttempts += 1;
+        triggerShake();
+        const remaining = MAX_ATTEMPTS - failedAttempts;
+        if (remaining <= 0) {
+          startLockout();
+        } else {
+          setFeedback(
+            `Kode 4 angka salah. Sisa percobaan: ${remaining} kali.`,
+            "error"
+          );
+          setTimeout(() => clearInputs(true), 240);
+        }
       }
+    } catch {
+      setFeedback("Gagal terhubung ke server. Coba lagi sebentar.", "error");
+    } finally {
+      isVerifyingPin = false;
+      submitBtn.textContent = origText;
+      updateButtonState();
     }
   });
 
   logoutBtns.forEach((btn) => btn.addEventListener("click", showLocked));
 
   // ==========================================
-  // USER SIDE: REFUND FORM & DROPDOWN SYNC
+  // USER SIDE: REFUND FORM & API SUBMIT
   // ==========================================
   const barangSelectEl = document.getElementById("refund-barang");
 
-  function renderUserDropdown() {
+  async function loadUserDropdown() {
     if (!barangSelectEl) return;
-    const items = loadItems();
     const current = barangSelectEl.value;
-    barangSelectEl.innerHTML =
-      '<option value="" selected disabled>-- Pilih barang dari daftar --</option>';
-
-    items.forEach((item) => {
-      const opt = document.createElement("option");
-      opt.value = item.name;
-      opt.textContent = item.name;
-      barangSelectEl.appendChild(opt);
-    });
-
-    if (current && items.some((i) => i.name === current)) {
-      barangSelectEl.value = current;
+    try {
+      const res = await apiJson("/api/items", { method: "GET" });
+      if (res.ok && Array.isArray(res.items)) {
+        barangSelectEl.innerHTML =
+          '<option value="" selected disabled>Pilih barang dari daftar</option>';
+        res.items.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item.name;
+          opt.textContent = item.name;
+          barangSelectEl.appendChild(opt);
+        });
+        if (current && res.items.some((i) => i.name === current)) {
+          barangSelectEl.value = current;
+        }
+      }
+    } catch {
+      // Keep default fallback options already in HTML
     }
   }
 
@@ -416,6 +371,7 @@
     const phoneInput = document.getElementById("refund-phone");
     const ewalletSelect = document.getElementById("refund-ewallet");
     const masalahInput = document.getElementById("refund-masalah");
+    const refundSubmitBtn = document.getElementById("refund-submit-btn");
 
     const errNama = document.getElementById("err-nama");
     const errPhone = document.getElementById("err-phone");
@@ -443,7 +399,7 @@
     barangSelectEl.addEventListener("change", () => setFieldError(barangSelectEl, errBarang, ""));
     masalahInput.addEventListener("input", () => setFieldError(masalahInput, errMasalah, ""));
 
-    refundForm.addEventListener("submit", (event) => {
+    refundForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       const nama = namaInput.value.trim();
@@ -477,44 +433,54 @@
 
       if (!valid) return;
 
-      const items = loadItems();
-      const matchedItem = items.find((i) => i.name === barang);
-      const autoMessage =
-        matchedItem && matchedItem.autoMessage ? matchedItem.autoMessage : null;
+      const origBtnText = refundSubmitBtn.textContent;
+      refundSubmitBtn.disabled = true;
+      refundSubmitBtn.textContent = "Mengirim...";
 
-      const existingCount = loadSubmissions().length + 1;
-      const ticketId = `RF-${String(existingCount).padStart(3, "0")}`;
-      const now = new Date();
+      try {
+        const res = await apiJson("/api/refund", {
+          method: "POST",
+          body: JSON.stringify({
+            pin: getSavedPin(),
+            nama,
+            phone: rawPhone,
+            ewallet,
+            barang,
+            masalah
+          })
+        });
 
-      addSubmission({
-        id: ticketId,
-        nama,
-        phone: rawPhone,
-        ewallet,
-        barang,
-        masalah,
-        autoMessage,
-        status: "Baru",
-        createdAt: now.toISOString()
-      });
+        if (!res.ok) {
+          setFieldError(masalahInput, errMasalah, res.error || "Gagal mengirim pengajuan.");
+          return;
+        }
 
-      receiptPanel.querySelector("[data-receipt-id]").textContent = `TIKET #${ticketId}`;
-      receiptPanel.querySelector("[data-receipt-nama]").textContent = nama;
-      receiptPanel.querySelector("[data-receipt-phone]").textContent = rawPhone;
-      receiptPanel.querySelector("[data-receipt-ewallet]").textContent = `${ewallet} (Rp 50.000)`;
-      receiptPanel.querySelector("[data-receipt-barang]").textContent = barang;
-      receiptPanel.querySelector("[data-receipt-masalah]").textContent = masalah;
-      receiptPanel.querySelector("[data-receipt-time]").textContent = formatTimestamp(now);
+        const sub = res.submission || {};
+        receiptPanel.querySelector("[data-receipt-id]").textContent = `TIKET #${sub.id || "RF"}`;
+        receiptPanel.querySelector("[data-receipt-nama]").textContent = nama;
+        receiptPanel.querySelector("[data-receipt-phone]").textContent = rawPhone;
+        receiptPanel.querySelector("[data-receipt-ewallet]").textContent = `${ewallet} (Rp 50.000)`;
+        receiptPanel.querySelector("[data-receipt-barang]").textContent = barang;
+        receiptPanel.querySelector("[data-receipt-masalah]").textContent = masalah;
+        receiptPanel.querySelector("[data-receipt-time]").textContent = formatTimestamp(
+          sub.createdAt || new Date()
+        );
 
-      formPanel.hidden = true;
-      receiptPanel.hidden = false;
-      setUserEditorialCopy("receipt");
+        formPanel.hidden = true;
+        receiptPanel.hidden = false;
+        setUserEditorialCopy("receipt");
+      } catch {
+        setFieldError(masalahInput, errMasalah, "Koneksi bermasalah. Coba kirim ulang ya.");
+      } finally {
+        refundSubmitBtn.disabled = false;
+        refundSubmitBtn.textContent = origBtnText;
+      }
     });
 
     if (newRefundBtn) {
       newRefundBtn.addEventListener("click", () => {
         refundForm.reset();
-        renderUserDropdown();
+        loadUserDropdown();
         setFieldError(namaInput, errNama, "");
         setFieldError(phoneInput, errPhone, "");
         setFieldError(ewalletSelect, errEwallet, "");
@@ -531,30 +497,62 @@
   // ==========================================
   // ADMIN SIDE: TAMBAH BARANG & LIHAT MESSAGE SINGKAT
   // ==========================================
+  let adminItems = [];
+  let adminSubmissions = [];
   let selectedTicketId = null;
 
-  function renderAdminDashboard() {
+  async function refreshAdminDashboard() {
     if (role !== "admin") return;
+    const pin = getSavedPin();
+    if (!pin) return;
 
-    const items = loadItems();
-    const submissions = loadSubmissions();
-
-    if (!selectedTicketId && submissions.length > 0) {
-      selectedTicketId = submissions[0].id;
+    const listEl = document.getElementById("admin-submission-list");
+    if (listEl) {
+      listEl.innerHTML = '<div class="empty-box" style="border: 0;">Memuat data dari server...</div>';
     }
 
+    const [itemsRes, subRes] = await Promise.all([
+      apiJson("/api/items", { headers: { "x-admin-pin": pin } }),
+      apiJson("/api/refund", { headers: { "x-admin-pin": pin } })
+    ]);
+
+    if (itemsRes.ok && Array.isArray(itemsRes.items)) {
+      adminItems = itemsRes.items;
+    }
+
+    if (subRes.ok && Array.isArray(subRes.submissions)) {
+      adminSubmissions = subRes.submissions;
+    } else if (!subRes.ok) {
+      adminSubmissions = [];
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty-box" style="border: 0; color: var(--red); font-weight: 600;">${
+          subRes.error || "Gagal memuat data"
+        }</div>`;
+      }
+    }
+
+    if (!selectedTicketId && adminSubmissions.length > 0) {
+      selectedTicketId = adminSubmissions[0].id;
+    }
+
+    renderAdminUI(subRes.ok ? null : subRes.error);
+  }
+
+  function renderAdminUI(errorNotice) {
     const statTotal = document.getElementById("stat-total");
     const statAuto = document.getElementById("stat-auto");
     const statItems = document.getElementById("stat-items");
-    if (statTotal) statTotal.textContent = String(submissions.length);
-    if (statAuto) statAuto.textContent = String(submissions.filter((s) => Boolean(s.autoMessage)).length);
-    if (statItems) statItems.textContent = String(items.length);
+    if (statTotal) statTotal.textContent = String(adminSubmissions.length);
+    if (statAuto) {
+      statAuto.textContent = String(adminSubmissions.filter((s) => Boolean(s.autoMessage)).length);
+    }
+    if (statItems) statItems.textContent = String(adminItems.length);
 
     // 1. Active Item Chips
     const itemListEl = document.getElementById("admin-item-list");
     if (itemListEl) {
       itemListEl.innerHTML = "";
-      items.forEach((item) => {
+      adminItems.forEach((item) => {
         const chip = document.createElement("span");
         chip.className = `item-chip${item.autoMessage ? " item-chip--auto" : ""}`;
 
@@ -574,11 +572,21 @@
         delBtn.className = "item-chip-del";
         delBtn.setAttribute("aria-label", `Hapus ${item.name}`);
         delBtn.textContent = "×";
-        delBtn.addEventListener("click", () => {
-          const next = loadItems().filter((i) => i.name !== item.name);
-          if (next.length === 0) return;
-          saveItems(next);
-          renderAdminDashboard();
+        delBtn.addEventListener("click", async () => {
+          const res = await apiJson("/api/items", {
+            method: "DELETE",
+            headers: { "x-admin-pin": getSavedPin() },
+            body: JSON.stringify({ name: item.name })
+          });
+          const feedback = document.getElementById("add-item-feedback");
+          if (!res.ok) {
+            if (feedback) {
+              feedback.textContent = res.error || "Gagal menghapus barang.";
+              feedback.className = "feedback is-error";
+            }
+            return;
+          }
+          refreshAdminDashboard();
         });
         chip.appendChild(delBtn);
 
@@ -591,51 +599,56 @@
     if (filterBarangEl) {
       const prevFilter = filterBarangEl.value || "ALL";
       filterBarangEl.innerHTML = '<option value="ALL">Semua Barang</option>';
-      items.forEach((item) => {
+      adminItems.forEach((item) => {
         const opt = document.createElement("option");
         opt.value = item.name;
         opt.textContent = item.name;
         filterBarangEl.appendChild(opt);
       });
-      filterBarangEl.value = items.some((i) => i.name === prevFilter) ? prevFilter : "ALL";
+      filterBarangEl.value = adminItems.some((i) => i.name === prevFilter) ? prevFilter : "ALL";
     }
 
     const selectTicketEl = document.getElementById("select-ticket");
     if (selectTicketEl) {
       selectTicketEl.innerHTML = '<option value="">-- Pilih tiket untuk lihat pesan --</option>';
-      submissions.forEach((sub) => {
+      adminSubmissions.forEach((sub) => {
         const opt = document.createElement("option");
         opt.value = sub.id;
         opt.textContent = `#${sub.id} — ${sub.nama} (${sub.ewallet || "-"} • ${sub.barang})`;
         selectTicketEl.appendChild(opt);
       });
-      if (selectedTicketId && submissions.some((s) => s.id === selectedTicketId)) {
+      if (selectedTicketId && adminSubmissions.some((s) => s.id === selectedTicketId)) {
         selectTicketEl.value = selectedTicketId;
       }
     }
 
-    renderSubmissionList();
+    renderSubmissionList(errorNotice);
     renderMessageViewer();
   }
 
-  function renderSubmissionList() {
+  function renderSubmissionList(errorNotice) {
     const listEl = document.getElementById("admin-submission-list");
     const filterEl = document.getElementById("filter-barang");
     if (!listEl) return;
 
+    if (errorNotice) {
+      listEl.innerHTML = `<div class="empty-box" style="border: 0; color: var(--red); font-weight: 600;">${errorNotice}</div>`;
+      return;
+    }
+
     const filterVal = filterEl ? filterEl.value : "ALL";
-    const submissions = loadSubmissions().filter((s) =>
+    const rows = adminSubmissions.filter((s) =>
       filterVal === "ALL" ? true : s.barang === filterVal
     );
 
     listEl.innerHTML = "";
-    if (submissions.length === 0) {
+    if (rows.length === 0) {
       listEl.innerHTML =
-        '<div class="empty-box" style="border: 0;">Belum ada pengajuan refund untuk filter ini.</div>';
+        '<div class="empty-box" style="border: 0;">Belum ada pengajuan refund masuk.</div>';
       return;
     }
 
-    submissions.forEach((sub) => {
+    rows.forEach((sub) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `submission-row${sub.id === selectedTicketId ? " is-selected" : ""}`;
@@ -706,8 +719,7 @@
     const bodyEl = document.getElementById("message-viewer-body");
     if (!bodyEl) return;
 
-    const submissions = loadSubmissions();
-    const sub = submissions.find((s) => s.id === selectedTicketId);
+    const sub = adminSubmissions.find((s) => s.id === selectedTicketId);
 
     if (!sub) {
       bodyEl.innerHTML =
@@ -792,12 +804,18 @@
       select.appendChild(opt);
     });
 
-    select.addEventListener("change", () => {
-      const all = loadSubmissions().map((item) =>
-        item.id === sub.id ? { ...item, status: select.value } : item
-      );
-      saveSubmissions(all);
-      renderAdminDashboard();
+    select.addEventListener("change", async () => {
+      const nextStatus = select.value;
+      select.disabled = true;
+      const res = await apiJson("/api/refund", {
+        method: "PATCH",
+        headers: { "x-admin-pin": getSavedPin() },
+        body: JSON.stringify({ id: sub.id, status: nextStatus })
+      });
+      select.disabled = false;
+      if (res.ok) {
+        refreshAdminDashboard();
+      }
     });
 
     statusRow.appendChild(label);
@@ -816,13 +834,18 @@
     const filterBarangEl = document.getElementById("filter-barang");
     const resetDemoBtn = document.getElementById("reset-demo-btn");
 
+    if (resetDemoBtn) {
+      resetDemoBtn.textContent = "Refresh Data";
+      resetDemoBtn.addEventListener("click", refreshAdminDashboard);
+    }
+
     if (addItemForm) {
       newItemName.addEventListener("input", () => {
         newItemName.classList.remove("has-error");
         errNewItem.hidden = true;
       });
 
-      addItemForm.addEventListener("submit", (e) => {
+      addItemForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = newItemName.value.trim();
         const autoMessage = newItemAuto.value.trim();
@@ -834,21 +857,28 @@
           return;
         }
 
-        const currentItems = loadItems();
-        if (currentItems.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
+        const addBtn = document.getElementById("add-item-btn");
+        if (addBtn) addBtn.disabled = true;
+
+        const res = await apiJson("/api/items", {
+          method: "POST",
+          headers: { "x-admin-pin": getSavedPin() },
+          body: JSON.stringify({ name, autoMessage })
+        });
+
+        if (addBtn) addBtn.disabled = false;
+
+        if (!res.ok) {
           newItemName.classList.add("has-error");
-          errNewItem.textContent = "Barang tersebut sudah ada di daftar.";
+          errNewItem.textContent = res.error || "Gagal menambah barang.";
           errNewItem.hidden = false;
           return;
         }
 
-        currentItems.push({ name, autoMessage });
-        saveItems(currentItems);
-
         addItemForm.reset();
-        addItemFeedback.textContent = `"${name}" ditambahkan ke dropdown User.`;
+        addItemFeedback.textContent = `"${name}" ditambahkan ke daftar barang.`;
         addItemFeedback.className = "feedback is-success";
-        renderAdminDashboard();
+        refreshAdminDashboard();
       });
     }
 
@@ -861,31 +891,13 @@
     }
 
     if (filterBarangEl) {
-      filterBarangEl.addEventListener("change", renderSubmissionList);
+      filterBarangEl.addEventListener("change", () => renderSubmissionList());
     }
-
-    if (resetDemoBtn) {
-      resetDemoBtn.addEventListener("click", () => {
-        saveItems(DEFAULT_ITEMS);
-        saveSubmissions(DEFAULT_SUBMISSIONS);
-        selectedTicketId = DEFAULT_SUBMISSIONS[0].id;
-        if (addItemFeedback) addItemFeedback.textContent = "";
-        renderAdminDashboard();
-      });
-    }
-
-    window.addEventListener("storage", (event) => {
-      if (event.key === STORAGE_KEY_SUBMISSIONS || event.key === STORAGE_KEY_ITEMS) {
-        if (sessionStorage.getItem(sessionKey) === "1") {
-          renderAdminDashboard();
-        }
-      }
-    });
   }
 
   // Initial setup
   updateInputMask();
-  if (sessionStorage.getItem(sessionKey) === "1") {
+  if (getSavedPin()) {
     showUnlocked();
   } else {
     updateButtonState();
