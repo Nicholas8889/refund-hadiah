@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Form Refund Hadiah</title>
-  <meta name="description" content="Masukkan kode akses 4 angka dan isi formulir refund barang hadiah." />
+  <title>Form Refund Hadiah • Secret Santa</title>
+  <meta name="description" content="Masukkan kode akses 4 angka dan isi formulir refund hadiah Secret Santa via transfer e-wallet Rp 50.000." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
           </span>
           <span class="brand-text">
             <span class="brand-name">Refund Hadiah</span>
-            <span class="brand-edition">Edisi Desember • Pengajuan Penerima</span>
+            <span class="brand-edition">Edisi Desember • Secret Santa</span>
           </span>
         </a>
 
@@ -45,15 +45,15 @@
           <div>
             <div class="kicker-row">
               <span class="kicker-index" data-editorial-kicker>01 / Penerima Hadiah</span>
-              <span class="kicker-tag">Edisi Natal</span>
+              <span class="kicker-tag">Secret Santa Natal</span>
             </div>
 
             <h1 class="editorial-title" id="user-editorial-title" data-editorial-title>
-              Klaim <em>Refund</em><br />Barang Hadiah.
+              Klaim <em>Refund</em><br />Hadiah Secret Santa.
             </h1>
 
             <p class="editorial-lead" data-editorial-lead>
-              Paket hadiah yang diterima bermasalah atau tidak sesuai? Masukkan kode akses 4 angka yang tertera pada kartu kiriman untuk membuka formulir pengajuan refund.
+              Hadiah Secret Santa yang kamu terima bermasalah? Masukkan kode akses 4 angka untuk mengajukan refund — pengembalian akan dibalas via transfer saldo Rp 50.000 ke e-wallet kamu.
             </p>
           </div>
 
@@ -63,8 +63,8 @@
               <span class="meta-value" data-meta-value-1><span class="dot-red" aria-hidden="true"></span>PIN 4 Angka</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label" data-meta-label-2>Tujuan</span>
-              <span class="meta-value" data-meta-value-2><span class="dot-green" aria-hidden="true"></span>Langsung ke Admin</span>
+              <span class="meta-label" data-meta-label-2>Balasan Refund</span>
+              <span class="meta-value" data-meta-value-2><span class="dot-green" aria-hidden="true"></span>Rp 50.000 via E-Wallet</span>
             </div>
           </div>
         </div>
@@ -123,6 +123,13 @@
               <span class="gate-step gate-step--green">Akses Terbuka</span>
             </div>
 
+            <div class="secret-santa-notice" role="note">
+              <p class="secret-santa-notice-kicker">Info Secret Santa • Kompensasi Rp 50.000</p>
+              <p class="secret-santa-notice-text">
+                Pengajuan refund Secret Santa akan dibalas via transfer saldo <strong>Rp 50.000</strong> ke nomor e-wallet yang kamu daftarkan di bawah ini.
+              </p>
+            </div>
+
             <form class="form-stack" id="refund-form" data-refund-form novalidate>
               <div class="field-group">
                 <div class="field-label-row">
@@ -141,6 +148,42 @@
                 <p class="field-error" id="err-nama" hidden></p>
               </div>
 
+              <div class="form-row-2col">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="refund-phone">Nomor Telepon</label>
+                    <span class="field-req">Wajib</span>
+                  </div>
+                  <input
+                    class="field-input"
+                    id="refund-phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    placeholder="0812xxxxxxxx"
+                    autocomplete="tel"
+                    required
+                  />
+                  <p class="field-error" id="err-phone" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="refund-ewallet">E-Wallet</label>
+                    <span class="field-req">Wajib</span>
+                  </div>
+                  <select class="field-select" id="refund-ewallet" name="ewallet" required>
+                    <option value="" selected disabled>-- Pilih --</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="OVO">OVO</option>
+                    <option value="DANA">DANA</option>
+                    <option value="ShopeePay">ShopeePay</option>
+                    <option value="LinkAja">LinkAja</option>
+                  </select>
+                  <p class="field-error" id="err-ewallet" hidden></p>
+                </div>
+              </div>
+
               <div class="field-group">
                 <div class="field-label-row">
                   <label class="field-label" for="refund-barang">Pilih Barang Hadiah</label>
@@ -153,7 +196,7 @@
                   <option value="Barang C">Barang C</option>
                   <option value="Barang D">Barang D</option>
                 </select>
-                <p class="field-hint">Pilih barang sesuai isi paket hadiah yang kamu terima.</p>
+                <p class="field-hint">Pilih barang sesuai isi paket hadiah Secret Santa yang kamu terima.</p>
                 <p class="field-error" id="err-barang" hidden></p>
               </div>
 
@@ -186,7 +229,7 @@
               </svg>
               <div>
                 <h2>Pengajuan Berhasil Dikirim</h2>
-                <p>Laporan refund kamu sudah tercatat dan diteruskan ke halaman Admin.</p>
+                <p>Laporan sudah masuk ke Admin. Balasan refund Secret Santa sebesar <strong>Rp 50.000</strong> akan ditransfer ke e-wallet terdaftar setelah verifikasi.</p>
               </div>
             </div>
 
@@ -199,6 +242,14 @@
                 <div class="receipt-row">
                   <span class="receipt-key">Nama</span>
                   <span class="receipt-val" data-receipt-nama>-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">No. Telepon</span>
+                  <span class="receipt-val" data-receipt-phone>-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">E-Wallet</span>
+                  <span class="receipt-val" data-receipt-ewallet>-</span>
                 </div>
                 <div class="receipt-row">
                   <span class="receipt-key">Barang</span>
@@ -230,7 +281,7 @@
 
     <footer class="footer">
       <div class="footer-inner">
-        <span>PORTAL REFUND HADIAH • AKSES 4 DIGIT</span>
+        <span>PORTAL REFUND HADIAH • SECRET SANTA RP 50.000</span>
         <span class="footer-accent">
           <span class="dot-red" aria-hidden="true"></span>
           <span class="dot-green" aria-hidden="true"></span>

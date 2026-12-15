@@ -1,6 +1,6 @@
 /**
- * Logika Gerbang PIN 4 Angka, Form User, dan Dashboard Admin (Tambah Barang + Lihat Message Singkat).
- * Data barang & pengajuan disimpan di localStorage agar sisi User dan sisi Admin terhubung langsung.
+ * Logika Gerbang PIN 4 Angka, Form User (dengan No. Telepon & E-Wallet Secret Santa Rp 50.000),
+ * dan Dashboard Admin (Tambah Barang + Lihat Message Singkat).
  */
 
 (function () {
@@ -18,7 +18,7 @@
     {
       name: "Barang A",
       autoMessage:
-        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan siapkan proses refund/penggantian prioritas."
+        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan proses transfer refund Secret Santa Rp 50.000 ke e-wallet user."
     },
     { name: "Barang B", autoMessage: "" },
     { name: "Barang C", autoMessage: "" },
@@ -29,16 +29,20 @@
     {
       id: "RF-001",
       nama: "Raka Mahendra",
+      phone: "081234567890",
+      ewallet: "GoPay",
       barang: "Barang A",
       masalah: "Kemasan luar penyok dan tutup bagian atas retak saat paket diterima.",
       autoMessage:
-        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan siapkan proses refund/penggantian prioritas.",
+        "AUTO-MESSAGE (Barang A): Barang A dipilih — segera verifikasi kondisi unit dan proses transfer refund Secret Santa Rp 50.000 ke e-wallet user.",
       status: "Baru",
       createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString()
     },
     {
       id: "RF-002",
       nama: "Sinta Wijaya",
+      phone: "085712349876",
+      ewallet: "DANA",
       barang: "Barang B",
       masalah: "Warna yang dikirim tidak sesuai dengan kartu hadiah.",
       autoMessage: null,
@@ -80,7 +84,12 @@
         return [...DEFAULT_SUBMISSIONS];
       }
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item) => ({
+        phone: "-",
+        ewallet: "-",
+        ...item
+      }));
     } catch {
       return [];
     }
@@ -213,25 +222,25 @@
     if (role !== "user" || !editorialKicker) return;
     if (step === "locked") {
       editorialKicker.textContent = "01 / Penerima Hadiah";
-      editorialTitle.innerHTML = "Klaim <em>Refund</em><br />Barang Hadiah.";
+      editorialTitle.innerHTML = "Klaim <em>Refund</em><br />Hadiah Secret Santa.";
       editorialLead.textContent =
-        "Paket hadiah yang diterima bermasalah atau tidak sesuai? Masukkan kode akses 4 angka yang tertera pada kartu kiriman untuk membuka formulir pengajuan refund.";
+        "Hadiah Secret Santa yang kamu terima bermasalah? Masukkan kode akses 4 angka untuk mengajukan refund — pengembalian akan dibalas via transfer saldo Rp 50.000 ke e-wallet kamu.";
       metaVal1.innerHTML = '<span class="dot-red" aria-hidden="true"></span>PIN 4 Angka';
-      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Langsung ke Admin';
+      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Rp 50.000 via E-Wallet';
     } else if (step === "form") {
       editorialKicker.textContent = "02 / Formulir Refund";
-      editorialTitle.innerHTML = "Isi Detail <em>Pengajuan</em><br />Barang Kamu.";
+      editorialTitle.innerHTML = "Isi Data <em>E-Wallet</em><br />&amp; Detail Kendala.";
       editorialLead.textContent =
-        "Tulis namamu, pilih barang hadiah dari daftar dropdown, lalu jelaskan kendala yang kamu alami agar tim kami bisa segera menindaklanjuti.";
+        "Lengkapi nama, nomor telepon, e-wallet tujuan, pilihan barang dari dropdown, dan kendalanya. Secret Santa akan membalas refund sebesar Rp 50.000 ke e-wallet kamu.";
       metaVal1.innerHTML = '<span class="dot-red" aria-hidden="true"></span>Pilih via Dropdown';
-      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Notifikasi Otomatis';
+      metaVal2.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Transfer Rp 50.000';
     } else if (step === "receipt") {
       editorialKicker.textContent = "03 / Konfirmasi Terkirim";
       editorialTitle.innerHTML = "Laporan <em>Refund</em><br />Sudah Diterima.";
       editorialLead.textContent =
-        "Terima kasih. Data pengajuanmu telah masuk ke antrean Admin untuk segera dicek dan diproses.";
+        "Terima kasih. Data pengajuan dan tujuan e-wallet kamu sudah masuk ke Admin untuk diproses transfer Rp 50.000.";
       metaVal1.innerHTML = '<span class="dot-green" aria-hidden="true"></span>Status: Terkirim';
-      metaVal2.innerHTML = '<span class="dot-red" aria-hidden="true"></span>Terhubung ke Admin';
+      metaVal2.innerHTML = '<span class="dot-red" aria-hidden="true"></span>Balasan Rp 50.000';
     }
   }
 
@@ -404,14 +413,19 @@
   const refundForm = root.querySelector("[data-refund-form]");
   if (refundForm) {
     const namaInput = document.getElementById("refund-nama");
+    const phoneInput = document.getElementById("refund-phone");
+    const ewalletSelect = document.getElementById("refund-ewallet");
     const masalahInput = document.getElementById("refund-masalah");
 
     const errNama = document.getElementById("err-nama");
+    const errPhone = document.getElementById("err-phone");
+    const errEwallet = document.getElementById("err-ewallet");
     const errBarang = document.getElementById("err-barang");
     const errMasalah = document.getElementById("err-masalah");
     const newRefundBtn = root.querySelector("[data-new-refund]");
 
     function setFieldError(inputEl, errEl, message) {
+      if (!inputEl || !errEl) return;
       if (message) {
         inputEl.classList.add("has-error");
         errEl.textContent = message;
@@ -424,6 +438,8 @@
     }
 
     namaInput.addEventListener("input", () => setFieldError(namaInput, errNama, ""));
+    phoneInput.addEventListener("input", () => setFieldError(phoneInput, errPhone, ""));
+    ewalletSelect.addEventListener("change", () => setFieldError(ewalletSelect, errEwallet, ""));
     barangSelectEl.addEventListener("change", () => setFieldError(barangSelectEl, errBarang, ""));
     masalahInput.addEventListener("input", () => setFieldError(masalahInput, errMasalah, ""));
 
@@ -431,12 +447,23 @@
       event.preventDefault();
 
       const nama = namaInput.value.trim();
+      const rawPhone = phoneInput.value.trim();
+      const phoneDigits = rawPhone.replace(/\D/g, "");
+      const ewallet = ewalletSelect.value;
       const barang = barangSelectEl.value;
       const masalah = masalahInput.value.trim();
 
       let valid = true;
       if (nama.length < 2) {
         setFieldError(namaInput, errNama, "Isi nama penerima minimal 2 huruf.");
+        valid = false;
+      }
+      if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+        setFieldError(phoneInput, errPhone, "Isi nomor telepon valid (9–15 digit).");
+        valid = false;
+      }
+      if (!ewallet) {
+        setFieldError(ewalletSelect, errEwallet, "Pilih e-wallet tujuan transfer.");
         valid = false;
       }
       if (!barang) {
@@ -462,6 +489,8 @@
       addSubmission({
         id: ticketId,
         nama,
+        phone: rawPhone,
+        ewallet,
         barang,
         masalah,
         autoMessage,
@@ -471,6 +500,8 @@
 
       receiptPanel.querySelector("[data-receipt-id]").textContent = `TIKET #${ticketId}`;
       receiptPanel.querySelector("[data-receipt-nama]").textContent = nama;
+      receiptPanel.querySelector("[data-receipt-phone]").textContent = rawPhone;
+      receiptPanel.querySelector("[data-receipt-ewallet]").textContent = `${ewallet} (Rp 50.000)`;
       receiptPanel.querySelector("[data-receipt-barang]").textContent = barang;
       receiptPanel.querySelector("[data-receipt-masalah]").textContent = masalah;
       receiptPanel.querySelector("[data-receipt-time]").textContent = formatTimestamp(now);
@@ -485,6 +516,8 @@
         refundForm.reset();
         renderUserDropdown();
         setFieldError(namaInput, errNama, "");
+        setFieldError(phoneInput, errPhone, "");
+        setFieldError(ewalletSelect, errEwallet, "");
         setFieldError(barangSelectEl, errBarang, "");
         setFieldError(masalahInput, errMasalah, "");
         receiptPanel.hidden = true;
@@ -510,7 +543,6 @@
       selectedTicketId = submissions[0].id;
     }
 
-    // Stats
     const statTotal = document.getElementById("stat-total");
     const statAuto = document.getElementById("stat-auto");
     const statItems = document.getElementById("stat-items");
@@ -518,7 +550,7 @@
     if (statAuto) statAuto.textContent = String(submissions.filter((s) => Boolean(s.autoMessage)).length);
     if (statItems) statItems.textContent = String(items.length);
 
-    // 1. Render Active Item Chips
+    // 1. Active Item Chips
     const itemListEl = document.getElementById("admin-item-list");
     if (itemListEl) {
       itemListEl.innerHTML = "";
@@ -544,7 +576,7 @@
         delBtn.textContent = "×";
         delBtn.addEventListener("click", () => {
           const next = loadItems().filter((i) => i.name !== item.name);
-          if (next.length === 0) return; // keep at least 1 item
+          if (next.length === 0) return;
           saveItems(next);
           renderAdminDashboard();
         });
@@ -554,7 +586,7 @@
       });
     }
 
-    // 2. Render Filter & Select Ticket Dropdown (in Form Lihat Message Singkat)
+    // 2. Filter & Select Ticket Dropdown
     const filterBarangEl = document.getElementById("filter-barang");
     if (filterBarangEl) {
       const prevFilter = filterBarangEl.value || "ALL";
@@ -574,7 +606,7 @@
       submissions.forEach((sub) => {
         const opt = document.createElement("option");
         opt.value = sub.id;
-        opt.textContent = `#${sub.id} — ${sub.nama} (${sub.barang})`;
+        opt.textContent = `#${sub.id} — ${sub.nama} (${sub.ewallet || "-"} • ${sub.barang})`;
         selectTicketEl.appendChild(opt);
       });
       if (selectedTicketId && submissions.some((s) => s.id === selectedTicketId)) {
@@ -582,10 +614,7 @@
       }
     }
 
-    // 3. Render Submission List
     renderSubmissionList();
-
-    // 4. Render Message Viewer
     renderMessageViewer();
   }
 
@@ -623,10 +652,15 @@
 
       const nameEl = document.createElement("span");
       nameEl.className = "submission-name";
-      nameEl.textContent = `${sub.nama}`;
+      nameEl.textContent = sub.nama;
 
       const badges = document.createElement("span");
       badges.className = "submission-badges";
+
+      const walletPill = document.createElement("span");
+      walletPill.className = "pill";
+      walletPill.textContent = `${sub.ewallet || "-"} • Rp 50k`;
+      badges.appendChild(walletPill);
 
       const itemPill = document.createElement("span");
       itemPill.className = "pill";
@@ -654,7 +688,12 @@
 
       const meta = document.createElement("div");
       meta.className = "submission-meta";
-      meta.innerHTML = `<span>#${sub.id}</span><span>${formatTimestamp(sub.createdAt)}</span>`;
+      const leftMeta = document.createElement("span");
+      leftMeta.textContent = `#${sub.id} • ${sub.phone || "-"}`;
+      const rightMeta = document.createElement("span");
+      rightMeta.textContent = formatTimestamp(sub.createdAt);
+      meta.appendChild(leftMeta);
+      meta.appendChild(rightMeta);
 
       btn.appendChild(top);
       btn.appendChild(snippet);
@@ -694,6 +733,8 @@
 
     const rowData = [
       ["Nama", sub.nama],
+      ["No. Telepon", sub.phone || "-"],
+      ["E-Wallet", `${sub.ewallet || "-"} (Rp 50.000)`],
       ["Barang", sub.barang],
       ["Pesan User", sub.masalah],
       ["Waktu", formatTimestamp(sub.createdAt)]
@@ -731,7 +772,6 @@
       bodyEl.appendChild(callout);
     }
 
-    // Status Quick Toggle
     const statusRow = document.createElement("div");
     statusRow.className = "field-group";
     statusRow.style.marginTop = "14px";
@@ -834,7 +874,6 @@
       });
     }
 
-    // Live sync if User submits in another tab
     window.addEventListener("storage", (event) => {
       if (event.key === STORAGE_KEY_SUBMISSIONS || event.key === STORAGE_KEY_ITEMS) {
         if (sessionStorage.getItem(sessionKey) === "1") {

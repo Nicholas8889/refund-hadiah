@@ -466,6 +466,36 @@ body.is-admin .pin-box:focus {
   gap: 16px;
 }
 
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+}
+
+.secret-santa-notice {
+  padding: 12px 14px;
+  border: 1.5px solid var(--green);
+  background: var(--green-tint);
+  margin-bottom: 18px;
+}
+
+.secret-santa-notice-kicker {
+  margin: 0 0 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.secret-santa-notice-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 .field-group {
   display: flex;
   flex-direction: column;
@@ -1132,7 +1162,8 @@ body.is-admin .field-textarea:focus {
     font-size: 24px;
   }
 
-  .action-row {
+  .action-row,
+  .form-row-2col {
     grid-template-columns: 1fr;
   }
 
